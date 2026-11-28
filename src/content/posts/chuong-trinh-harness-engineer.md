@@ -34,7 +34,7 @@ Agent của bạn chạy 20 phút rồi báo "xong" — nhưng code làm hỏng 
 
 > **Ai nên đọc:** Ai đã dùng AI coding agent và thấy agent mạnh nhưng kết quả không đáng tin cậy; muốn hiểu và tự dựng agent harness.
 > **Điều kiện đầu vào:** Không yêu cầu lập trình để đọc lý thuyết; Phần thực hành cần Python cơ bản.
-> **Tổng thời gian đọc:** ≈335 phút — có thể đọc dần theo phần, thời lượng từng phần ghi ngay trên tiêu đề.
+> Có thể đọc dần theo phần — mỗi phần độc lập, vào đúng phần bạn cần.
 
 
 
@@ -59,7 +59,7 @@ Tổng thời gian: **≈220 phút lý thuyết** (Bài 01–14) + **≈115 phú
 | Tổng hợp | 13–14 | Từ prompt thủ công đến vòng lặp tự chủ; graph engineering |
 | Thực hành | 15–22 | Tự tay dựng Mini-dsh: kernel, session log, agent loop, permission, scheduler, skills, composition |
 
-## Phần 1 · Nền tảng — vì sao agent mạnh vẫn thất bại — ≈23 phút
+## Phần 1 · Nền tảng — vì sao agent mạnh vẫn thất bại
 
 Hai bài dựng nền tư duy cho cả chương trình: failure của agent là failure của môi trường thực thi, và harness là gì một cách chính xác.
 
@@ -72,7 +72,7 @@ Khi chuyện này xảy ra, phản ứng đầu tiên của hầu hết mọi ng
 
 #### Cùng con ngựa, số phận khác nhau
 
-Anthropic đã so sánh cùng một prompt ("xây dựng một trình tạo trò chơi retro 2D") và cùng một mô hình (Opus 4.5) dưới hai harness. Lần chạy đầu tiên: trần trụi, không có hỗ trợ, 20 phút, $9; ứng dụng mở được, nhưng các thực thể không phản hồi với input. Lần chạy thứ hai: harness đầy đủ, kiến trúc ba agent gồm planner, generator, evaluator, 6 giờ, $200; có thể di chuyển một thực thể, nhưng vật lý còn thô và một bức tường chặn đường đi. [Gameplay cốt lõi chạy được; ứng dụng vẫn chưa hoàn thành.](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+Anthropic đã so sánh cùng một prompt ("xây dựng một trình tạo trò chơi retro 2D") và cùng một mô hình (Opus 4.5) dưới hai harness. Lần chạy đầu tiên: trần trụi, không có hỗ trợ, 20 phút, \$9; ứng dụng mở được, nhưng các thực thể không phản hồi với input. Lần chạy thứ hai: harness đầy đủ, kiến trúc ba agent gồm planner, generator, evaluator, 6 giờ, \$200; có thể di chuyển một thực thể, nhưng vật lý còn thô và một bức tường chặn đường đi. [Gameplay cốt lõi chạy được; ứng dụng vẫn chưa hoàn thành.](https://www.anthropic.com/engineering/harness-design-long-running-apps)
 
 Họ không thay đổi mô hình. Opus 4.5 vẫn là Opus 4.5. Thứ thay đổi là bộ yên cương.
 
@@ -271,7 +271,7 @@ Bốn vòng lặp, mô hình không hề thay đổi, mà tỷ lệ thành công
 
 ---
 
-## Phần 2 · Nguồn sự thật — repo và hướng dẫn — ≈24 phút
+## Phần 2 · Nguồn sự thật — repo và hướng dẫn
 
 Agent không nhớ thì repo phải nhớ thay: kiến thức nằm đúng chỗ trong kho lưu trữ, và hướng dẫn được chia nhỏ để agent tiêu thụ được.
 
@@ -534,7 +534,7 @@ Nghiên cứu ghép cặp dùng gpt-5.2-codex trên 124 nhiệm vụ từ PR c�
 
 ---
 
-## Phần 3 · Chạy dài — phiên và khởi tạo — ≈26 phút
+## Phần 3 · Chạy dài — phiên và khởi tạo
 
 Tác vụ thật kéo dài hơn một phiên: giữ tính liên tục giữa các phiên và tách giai đoạn khởi tạo khỏi giai đoạn làm việc.
 
@@ -873,7 +873,7 @@ So sánh toàn chu kỳ dự án: tổng thời gian tái thiết lập (cộng 
 
 ---
 
-## Phần 4 · Ranh giới — WIP=1 và feature list — ≈19 phút
+## Phần 4 · Ranh giới — WIP=1 và feature list
 
 Hai bài điều tiết agent không làm quá giới hạn: một việc tại một thời điểm, và danh sách tính năng như hợp đồng ràng buộc.
 
@@ -1147,7 +1147,7 @@ Một danh sách có cấu trúc đặt trạng thái và lệnh xác minh của
 
 ---
 
-## Phần 5 · Xác minh — chống tuyên bố sớm và end-to-end — ≈23 phút
+## Phần 5 · Xác minh — chống tuyên bố sớm và end-to-end
 
 “Agent nói xong” chưa phải là xong: hai bài dựng hệ thống xác minh độc lập, từ kiểm tra ba lớp đến end-to-end testing.
 
@@ -1218,8 +1218,8 @@ Một agent đánh giá độc lập, được tinh chỉnh để cố tình "k�
 
 | Kiến trúc | Thời gian chạy | Chi phí | Tính năng cốt lõi chạy được không? |
 |--------------|---------|------|------------------------|
-| Một agent (chạy trần) | 20 phút | $9 | Không (các thực thể trong trò chơi không phản hồi input) |
-| Ba agent (planner + generator + evaluator) | 6 giờ | $200 | Gameplay cốt lõi chạy được; vật lý và màn chơi vẫn còn vấn đề |
+| Một agent (chạy trần) | 20 phút | \$9 | Không (các thực thể trong trò chơi không phản hồi input) |
+| Ba agent (planner + generator + evaluator) | 6 giờ | \$200 | Gameplay cốt lõi chạy được; vật lý và màn chơi vẫn còn vấn đề |
 
 Đây là cùng một mô hình (Opus 4.5) với cùng một prompt ("xây dựng trình tạo trò chơi retro 2D"). Điểm khác biệt duy nhất nằm ở harness: từ "chạy trần" sang "planner mở rộng yêu cầu, generator triển khai từng tính năng, evaluator thực sự bấm thử bằng Playwright".
 
@@ -1450,7 +1450,7 @@ Cả 5 khiếm khuyết đều bị end-to-end test bắt, unit test không bắ
 
 ---
 
-## Phần 6 · Quan sát — observability và bàn giao sạch — ≈27 phút
+## Phần 6 · Quan sát — observability và bàn giao sạch
 
 Không nhìn được vào runtime của agent thì không sửa được harness — và mỗi phiên kết thúc phải để lại trạng thái mà phiên sau bận ngay được.
 
@@ -1578,14 +1578,14 @@ Báo cáo tháng 3 năm 2026 của Anthropic đưa ra [dữ liệu chạy DAW c�
 
 | Agent và pha | Thời lượng | Chi phí |
 |---------------|----------|------|
-| Planner | 4.7 phút | $0.46 |
-| Build vòng 1 | 2 giờ 7 phút | $71.08 |
-| QA vòng 1 | 8.8 phút | $3.24 |
-| Build vòng 2 | 1 giờ 2 phút | $36.89 |
-| QA vòng 2 | 6.8 phút | $3.09 |
-| Build vòng 3 | 10.9 phút | $5.88 |
-| QA vòng 3 | 9.6 phút | $4.06 |
-| **Tổng** | **3 giờ 50 phút** | **$124.70** |
+| Planner | 4.7 phút | \$0.46 |
+| Build vòng 1 | 2 giờ 7 phút | \$71.08 |
+| QA vòng 1 | 8.8 phút | \$3.24 |
+| Build vòng 2 | 1 giờ 2 phút | \$36.89 |
+| QA vòng 2 | 6.8 phút | \$3.09 |
+| Build vòng 3 | 10.9 phút | \$5.88 |
+| QA vòng 3 | 9.6 phút | \$4.06 |
+| **Tổng** | **3 giờ 50 phút** | **\$124.70** |
 
 Mỗi vai đóng một phần rõ ràng vào khả năng quan sát. Các mô tả vai dưới đây ứng với bản đầu tiên; bản cập nhật bỏ lớp sprint của generator:
 
@@ -1819,7 +1819,7 @@ Một ứng dụng Electron phát triển bằng agent trong 12 tuần, so sánh
 
 ---
 
-## Phần 7 · Tổng hợp — loop và graph engineering — ≈76 phút
+## Phần 7 · Tổng hợp — loop và graph engineering
 
 Hai bài dài nhất ghép mọi lớp phòng thủ thành hệ thống: trước hết là một vòng lặp tự chủ, rồi nâng cấp thành đồ thị nhiều agent.
 
@@ -2660,7 +2660,7 @@ Không phải mọi nhiệm vụ đều đáng để vẽ đồ thị. Năm tiê
 
 5. **Biến graph.md thành chương trình thực thi được:** theo sáu bước trong "Xây dựng đồ thị đầu tiên của bạn từ con số không" của bài giảng này, triển khai đồ thị maker-checker bạn đã vẽ thành một đồ thị chạy được (triển khai tham chiếu: `code/maker_checker_graph.py`, viết bằng LangGraph). Đừng bỏ qua bước nào trong sáu bước: định nghĩa trạng thái → liệt kê nút → nối cạnh → viết định tuyến → gắn checkpoint → chạy. Chạy xong so sánh `graph.md` và code, tìm ra chỗ đầu tiên không khớp, và giải thích vì sao không khớp — là đồ thị vẽ sai, hay code viết sai?
 
-## Phần 8 · Thực hành — tự tay dựng agent harness Mini-dsh — ≈118 phút
+## Phần 8 · Thực hành — tự tay dựng agent harness Mini-dsh
 
 Lý thuyết của 14 bài giảng ghép với phần thực hành dưới đây: 8 bài tự tay dựng agent harness (Mini-dsh) theo nguyên tắc *everything is a plugin*, khoảng 115 phút đọc. **Bắt đầu từ Bài 15**, mỗi bài dựng một cơ chế rồi nối dần thành hệ thống chạy được.
 
