@@ -24,9 +24,9 @@ faq:
 
 > **Ai nên đọc:** Người muốn hiểu kiến trúc AI Agent từ loop đến multi-agent trước khi đọc code.
 > **Điều kiện đầu vào:** Hiểu LLM ở mức khái niệm; lợi thế nếu biết Python.
-> **Tổng thời gian đọc:** ≈80 phút — có thể đọc dần theo phần, thời lượng từng phần ghi ngay trên tiêu đề.
+> Có thể đọc dần theo phần — mỗi phần độc lập, vào đúng phần bạn cần.
 
-01. Nền tảng AI Agent: xây agent loop đầu tiên từ con số 0 — ≈15 phút
+01. Nền tảng AI Agent: xây agent loop đầu tiên từ con số 0
 
 Xây agent nghe phức tạp, nhưng trái tim của nó chỉ là một vòng lặp: model quyết định, code thực thi, kết quả quay về model, lặp cho tới khi xong. Hiểu và tự tay viết được vòng lặp đó — agent loop — là bước nền quan trọng nhất trước khi bạn chạm tới framework hay kiến trúc multi-agent.
 
@@ -99,20 +99,37 @@ Repo [12-factor-agents](https://github.com/humanlayer/12-factor-agents) mở đ�
 
 Sơ đồ:
 
-```
-[User request]
-     │
-     ▼
-┌─────────┐   tool call (JSON)    ┌────────────────────┐
-│   LLM   │ ────────────────────> │ Code executes tool │
-│         │ <──────────────────── │ (code của bạn)     │
-└─────────┘   result được append    └────────────────────┘
-     │           vào context
-     │
-     ├── còn tool call? ── có ──> quay lại LLM (lặp)
-     │
-     └── không còn ──> [final response]
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 561 183" role="img" aria-label="Agent loop: model gọi tool, result append vào context, lặp đến khi không còn tool call">
+  <defs><marker id="fg2-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 113 26 L 157 26" marker-end="url(#fg2-a)"/>
+  <path class="svg-line" d="M 325 26 L 423 26" marker-end="url(#fg2-a)"/>
+  <path class="svg-line" d="M 478 52 L 478 72 Q 478 80 470 80 L 75 80 Q 67 80 67 88 L 67 108" marker-end="url(#fg2-a)"/>
+  <path class="svg-line svg-line--back" d="M 67 155 L 67 88 Q 67 80 75 80 L 233 80 Q 241 80 241 72 L 241 52" marker-end="url(#fg2-a)"/>
+  <path class="svg-line" d="M 134 132 L 201 132" marker-end="url(#fg2-a)"/>
+  <rect class="svg-labelmask" x="325" y="16" width="90" height="19"/>
+  <text class="svg-edgelabel" x="370" y="28" text-anchor="middle">tool call JSON</text>
+  <rect class="svg-labelmask" x="200" y="70" width="145" height="19"/>
+  <text class="svg-edgelabel" x="272" y="82" text-anchor="middle">result append vào context</text>
+  <rect class="svg-labelmask" x="142" y="88" width="50" height="19"/>
+  <text class="svg-edgelabel" x="167" y="98" text-anchor="middle">có — lặp</text>
+  <rect class="svg-labelmask" x="138" y="122" width="59" height="19"/>
+  <text class="svg-edgelabel" x="168" y="133" text-anchor="middle">không còn</text>
+  <rect class="svg-box" x="0" y="8" width="113" height="37" rx="8"/>
+  <text x="56" y="22" text-anchor="middle">User request</text>
+  <rect class="svg-box" x="157" y="0" width="168" height="52" rx="8"/>
+  <text x="241" y="15" text-anchor="middle">LLM</text>
+  <text class="svg-sub" x="241" y="32" text-anchor="middle">gọi model, nhận tool call</text>
+  <rect class="svg-box" x="423" y="0" width="110" height="52" rx="8"/>
+  <text x="478" y="15" text-anchor="middle">Code của bạn</text>
+  <text class="svg-sub" x="478" y="32" text-anchor="middle">thực thi tool</text>
+  <polygon class="svg-box--accent" points="67,108 134,132 67,155 0,132"/>
+  <text x="67" y="128" text-anchor="middle" style="font-size:11.5px">còn tool call?</text>
+  <rect class="svg-box" x="201" y="113" width="125" height="37" rx="8"/>
+  <text x="264" y="128" text-anchor="middle">final response</text>
+</svg>
+  <figcaption>Agent loop: model gọi tool, result append vào context, lặp đến khi không còn tool call</figcaption>
+</figure>
 
 Hai chi tiết người mới hay bỏ sót:
 
@@ -398,7 +415,7 @@ Bài này tổng hợp từ 3 nguồn tôi dùng khi tự học agent:
 
 ---
 
-02. Tool use và Routing: hai pattern nền tảng của agent — ≈13 phút
+02. Tool use và Routing: hai pattern nền tảng của agent
 
 Bài trước bạn đã tự tay viết agent loop khoảng 100 dòng không framework. Bài này đi vào hai pattern bạn sẽ gặp gần như trong mọi hệ thống agent: **routing** để điều hướng request một cách rẻ, và **tool use** để agent đọc dữ liệu và hành động. Cả hai đều có code chạy được ngay trong bài.
 
@@ -469,20 +486,37 @@ if __name__ == "__main__":
 
 Sơ đồ luồng:
 
-```
-[User request]
-      │
-      ▼
-┌──────────────────┐  1 lượt forward pass  ┌───────────────────────────┐
-│     Router       │ ────────────────────> │ route + confidence (JSON) │
-│ (model nhỏ, rẻ)  │                       └─────────────┬─────────────┘
-└──────────────────┘                                     │
-                                            confidence >= ngưỡng?
-                                  ┌─── có ───────────────┴───────── no ───┐
-                                  ▼                                       ▼
-                 [Xử lý theo route: workflow/model nhỏ]     [Escalate: model đắt /
-                                                             agent đầy đủ / human]
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 528 256" role="img" aria-label="Model router: một lượt forward rẻ để định tuyến, đủ tự tin thì xử theo route, không thì escalate">
+  <defs><marker id="fg3-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 113 26 L 157 26" marker-end="url(#fg3-a)"/>
+  <path class="svg-line" d="M 258 26 L 302 26" marker-end="url(#fg3-a)"/>
+  <path class="svg-line" d="M 401 52 L 401 72 Q 401 80 393 80 L 93 80 Q 85 80 85 88 L 85 144" marker-end="url(#fg3-a)"/>
+  <path class="svg-line" d="M 170 168 L 185 168 Q 193 168 193 176 L 193 194 Q 193 202 201 202 L 216 202" marker-end="url(#fg3-a)"/>
+  <path class="svg-line" d="M 170 168 L 185 168 Q 193 168 193 160 L 193 142 Q 193 134 201 134 L 216 134" marker-end="url(#fg3-a)"/>
+  <rect class="svg-labelmask" x="182" y="175" width="21" height="19"/>
+  <text class="svg-edgelabel" x="193" y="186" text-anchor="middle">có</text>
+  <rect class="svg-labelmask" x="170" y="134" width="38" height="19"/>
+  <text class="svg-edgelabel" x="189" y="145" text-anchor="middle">không</text>
+  <rect class="svg-box" x="0" y="8" width="113" height="37" rx="8"/>
+  <text x="56" y="22" text-anchor="middle">User request</text>
+  <rect class="svg-box" x="157" y="0" width="101" height="52" rx="8"/>
+  <text x="208" y="15" text-anchor="middle">Router</text>
+  <text class="svg-sub" x="208" y="32" text-anchor="middle">model nhỏ, rẻ</text>
+  <rect class="svg-box" x="302" y="0" width="198" height="52" rx="8"/>
+  <text x="401" y="15" text-anchor="middle">route + confidence (JSON)</text>
+  <text class="svg-sub" x="401" y="32" text-anchor="middle">1 lượt forward pass</text>
+  <polygon class="svg-box--accent" points="85,144 170,168 85,191 0,168"/>
+  <text x="85" y="164" text-anchor="middle" style="font-size:11.5px">confidence ≥ ngưỡng?</text>
+  <rect class="svg-box" x="216" y="176" width="140" height="52" rx="8"/>
+  <text x="286" y="191" text-anchor="middle">Xử lý theo route</text>
+  <text class="svg-sub" x="286" y="208" text-anchor="middle">workflow · model nhỏ</text>
+  <rect class="svg-box" x="216" y="108" width="201" height="52" rx="8"/>
+  <text x="316" y="123" text-anchor="middle">Escalate</text>
+  <text class="svg-sub" x="316" y="140" text-anchor="middle">model đắt · agent đầy đủ · human</text>
+</svg>
+  <figcaption>Model router: một lượt forward rẻ để định tuyến, đủ tự tin thì xử theo route, không thì escalate</figcaption>
+</figure>
 
 Biến thể đáng biết: dùng `logprobs` thay vì để model tự khai confidence. Model trả đúng tên route, bạn lấy xác suất của token route làm confidence — khách quan hơn việc model tự chấm điểm:
 
@@ -516,11 +550,28 @@ Ba loại tool thường dùng trong hệ thống agent:
 
 Kiến trúc tổng thể — tất cả dữ liệu đi qua context, không có đường tắt:
 
-```
-[Model] ── tool call JSON ──> [Code của bạn] ── execute ──> [Tool result]
-   ▲                                                         │
-   └────────────────── append vào context ────────────────────┘
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 467 110" role="img" aria-label="Vòng gọi tool: model đề xuất call, code của bạn thực thi, result quay lại context">
+  <defs><marker id="fg4-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 67 26 L 165 26" marker-end="url(#fg4-a)"/>
+  <path class="svg-line" d="M 275 26 L 333 26" marker-end="url(#fg4-a)"/>
+  <path class="svg-line svg-line--back" d="M 386 45 L 386 64 Q 386 72 378 72 L 42 72 Q 34 72 34 64 L 34 45" marker-end="url(#fg4-a)"/>
+  <rect class="svg-labelmask" x="67" y="17" width="90" height="19"/>
+  <text class="svg-edgelabel" x="112" y="28" text-anchor="middle">tool call JSON</text>
+  <rect class="svg-labelmask" x="279" y="34" width="50" height="19"/>
+  <text class="svg-edgelabel" x="304" y="45" text-anchor="middle">execute</text>
+  <rect class="svg-labelmask" x="156" y="62" width="108" height="19"/>
+  <text class="svg-edgelabel" x="210" y="74" text-anchor="middle">append vào context</text>
+  <rect class="svg-box" x="0" y="8" width="67" height="37" rx="8"/>
+  <text x="34" y="22" text-anchor="middle">Model</text>
+  <rect class="svg-box" x="165" y="0" width="110" height="52" rx="8"/>
+  <text x="220" y="15" text-anchor="middle">Code của bạn</text>
+  <text class="svg-sub" x="220" y="32" text-anchor="middle">execute tool</text>
+  <rect class="svg-box" x="333" y="8" width="106" height="37" rx="8"/>
+  <text x="386" y="22" text-anchor="middle">Tool result</text>
+</svg>
+  <figcaption>Vòng gọi tool: model đề xuất call, code của bạn thực thi, result quay lại context</figcaption>
+</figure>
 
 Code thực hành — agent với 3 tool, xử lý song song tool calls, trả lỗi mềm:
 
@@ -743,7 +794,7 @@ Thứ tự khuyến nghị khi mới bắt đầu: dựng router trước (một
 
 ---
 
-03. Memory và Context Engineering: agent nhớ được gì, bỏ quên gì — ≈11 phút
+03. Memory và Context Engineering: agent nhớ được gì, bỏ quên gì
 
 Vấn đề lớn nhất của agent production không phải suy luận — model ngày càng giỏi — mà là quản lý cái model nhìn thấy. Mọi thứ vào context window: system prompt, lịch sử hội thoại, kết quả tool, memory được nạp vào, tài liệu vừa truy xuất — đều chiếm cùng một ngân sách hữu hạn và đắt. Agent chạy vài chục vòng sẽ nạp đầy window trước khi hoàn thành tác vụ: hoặc cắt bớt mà mất thông tin quan trọng, hoặc vượt limit mà chết giữa đường.
 
@@ -830,23 +881,26 @@ Context window là short-term memory. Để nhớ qua phiên và qua ngày, agen
 
 Sơ đồ mô hình MemGPT — agent xem window như RAM và storage như disk:
 
-```
-┌───────────────────────────────────────────────────────┐
-│            MAIN CONTEXT (context window — đắt)        │
-│ ┌──────────┐ ┌────────────────┐ ┌───────────────────┐ │
-│ │ system   │ │ working        │ │ recent messages   │ │
-│ │ prompt   │ │ context        │ │ + tool results    │ │
-│ └──────────┘ └────────────────┘ └───────────────────┘ │
-└───────────────────────────────────────────────────────┘
-      ▲                                     │
-      │ page in: retrieve khi cần           │ page out:
-      │                                     │ compact / archive
-      ▼                                     ▼
-┌───────────────────────────────────────────────────────┐
-│     EXTERNAL STORAGE (rẻ, không giới hạn)             │
-│  episodic log │ semantic facts │ skills │ recipes     │
-└───────────────────────────────────────────────────────┘
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-143 -14 540 188" role="img" aria-label="Context paging: context window đắt giữ phần nóng, phần lạnh nằm ở external storage, qua lại bằng page in/out">
+  <defs><marker id="fg5-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 192 52 L 192 72 Q 192 80 184 80 L 155 80 Q 147 80 147 88 L 147 108" marker-end="url(#fg5-a)"/>
+  <path class="svg-line svg-line--back" d="M 147 160 L 147 88 Q 147 80 155 80 L 184 80 Q 192 80 192 72 L 192 52" marker-end="url(#fg5-a)"/>
+  <rect class="svg-labelmask" x="115" y="64" width="108" height="32"/>
+  <text class="svg-edgelabel" x="169" y="75" text-anchor="middle">page out: compact ·</text>
+  <text class="svg-edgelabel" x="169" y="88" text-anchor="middle">archive</text>
+  <rect class="svg-labelmask" x="-129" y="104" width="121" height="32"/>
+  <text class="svg-edgelabel" x="-68" y="115" text-anchor="middle">page in: retrieve khi</text>
+  <text class="svg-edgelabel" x="-68" y="128" text-anchor="middle">cần</text>
+  <rect class="svg-box" x="0" y="0" width="383" height="52" rx="8"/>
+  <text x="192" y="15" text-anchor="middle">MAIN CONTEXT — context window (đắt)</text>
+  <text class="svg-sub" x="192" y="32" text-anchor="middle">system prompt · working context · recent messages + tool results</text>
+  <rect class="svg-box" x="0" y="108" width="294" height="52" rx="8"/>
+  <text x="147" y="123" text-anchor="middle">EXTERNAL STORAGE — rẻ, không giới hạn</text>
+  <text class="svg-sub" x="147" y="140" text-anchor="middle">episodic log · semantic facts · skills · recipes</text>
+</svg>
+  <figcaption>Context paging: context window đắt giữ phần nóng, phần lạnh nằm ở external storage, qua lại bằng page in/out</figcaption>
+</figure>
 
 #### Tầng nào cho bài toán nào
 
@@ -960,7 +1014,7 @@ Ba cạm bẫy phổ biến khi thêm memory cho agent:
 
 ---
 
-04. Planning và Reflection: agent tự lập kế hoạch và tự sửa lỗi — ≈14 phút
+04. Planning và Reflection: agent tự lập kế hoạch và tự sửa lỗi
 
 Một agent chạy agent loop cơ bản xử lý tốt tác vụ một đến vài vòng: nhận yêu cầu, gọi tool, trả kết quả. Đổi sang tác vụ phức tạp gồm nhiều bước phụ thuộc nhau, loop trần thường thất bại theo ba cách dễ đoán: bỏ sót bước, làm sai thứ tự, và chết ở bước đầu khi tool fail mà không quay lại. Hai pattern trong bài vá đúng ba lỗi đó: **planning** tự lập kế hoạch trước khi chạy, **reflection** tự chấm điểm và tự sửa sau khi chạy.
 
@@ -978,21 +1032,40 @@ Vòng đời chuẩn gồm ba pha:
 2. **Execute** — executor chạy từng bước, kết quả bước trước làm context cho bước sau.
 3. **Replan** — bước fail thì planner viết lại phần kế hoạch còn lại dựa trên đã làm và lỗi vừa gặp.
 
-```
-              ┌───────────────┐
- Mục tiêu ──→ │    PLANNER    │ ──→ kế hoạch: [bước 1, bước 2, bước 3]
-              └───────────────┘
-                        │
-                        ▼
-              ┌───────────────┐  bước fail     ┌───────────────┐
-              │   EXECUTOR    │ ─────────────→ │    REPLAN     │
-              │ (chạy từng    │                │ (viết lại phần│
-              │    bước)      │ ←───────────── │  kế hoạch)    │
-              └───────────────┘  kế hoạch mới  └───────────────┘
-                        │
-                        ▼  bước OK → chạy tiếp đến hết kế hoạch
-                 Kết quả cuối
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 601 241" role="img" aria-label="Planner – Executor – Replan: kế hoạch chia bước, fail thì viết lại kế hoạch, OK thì chạy đến hết">
+  <defs><marker id="fg6-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 85 26 L 129 26" marker-end="url(#fg6-a)"/>
+  <path class="svg-line" d="M 219 26 L 263 26" marker-end="url(#fg6-a)"/>
+  <path class="svg-line" d="M 420 26 L 464 26" marker-end="url(#fg6-a)"/>
+  <path class="svg-line" d="M 518 52 L 518 72 Q 518 80 510 80 L 84 80 Q 76 80 76 88 L 76 161" marker-end="url(#fg6-a)"/>
+  <path class="svg-line svg-line--back" d="M 76 213 L 76 88 Q 76 80 84 80 L 510 80 Q 518 80 518 72 L 518 52" marker-end="url(#fg6-a)"/>
+  <path class="svg-line" d="M 518 52 L 518 72 Q 518 80 510 80 L 63 80 Q 55 80 55 88 L 55 108" marker-end="url(#fg6-a)"/>
+  <rect class="svg-labelmask" x="268" y="70" width="59" height="19"/>
+  <text class="svg-edgelabel" x="297" y="82" text-anchor="middle">bước fail</text>
+  <rect class="svg-labelmask" x="260" y="88" width="74" height="19"/>
+  <text class="svg-edgelabel" x="297" y="98" text-anchor="middle">kế hoạch mới</text>
+  <rect class="svg-labelmask" x="145" y="47" width="110" height="32"/>
+  <text class="svg-edgelabel" x="200" y="58" text-anchor="middle">bước OK → chạy tiếp</text>
+  <text class="svg-edgelabel" x="200" y="71" text-anchor="middle">đến hết kế hoạch</text>
+  <rect class="svg-box" x="0" y="8" width="85" height="37" rx="8"/>
+  <text x="42" y="22" text-anchor="middle">Mục tiêu</text>
+  <rect class="svg-box" x="129" y="8" width="90" height="37" rx="8"/>
+  <text x="174" y="22" text-anchor="middle">PLANNER</text>
+  <rect class="svg-box" x="263" y="0" width="157" height="52" rx="8"/>
+  <text x="342" y="15" text-anchor="middle">Kế hoạch</text>
+  <text class="svg-sub" x="342" y="32" text-anchor="middle">bước 1 · bước 2 · bước 3</text>
+  <rect class="svg-box" x="464" y="0" width="109" height="52" rx="8"/>
+  <text x="518" y="15" text-anchor="middle">EXECUTOR</text>
+  <text class="svg-sub" x="518" y="32" text-anchor="middle">chạy từng bước</text>
+  <rect class="svg-box" x="0" y="161" width="152" height="52" rx="8"/>
+  <text x="76" y="176" text-anchor="middle">REPLAN</text>
+  <text class="svg-sub" x="76" y="193" text-anchor="middle">viết lại phần kế hoạch</text>
+  <rect class="svg-box" x="0" y="108" width="110" height="37" rx="8"/>
+  <text x="55" y="122" text-anchor="middle">Kết quả cuối</text>
+</svg>
+  <figcaption>Planner – Executor – Replan: kế hoạch chia bước, fail thì viết lại kế hoạch, OK thì chạy đến hết</figcaption>
+</figure>
 
 #### Plan-then-execute hay interleave?
 
@@ -1225,7 +1298,7 @@ Bật pattern khi **accuracy đáng giá hơn chi phí**: tác vụ production c
 
 ---
 
-05. Multi-agent orchestration: điều phối đội agent như một hệ thống — ≈13 phút
+05. Multi-agent orchestration: điều phối đội agent như một hệ thống
 
 Bài [Nền tảng agent và agent loop](/bai-viet/kien-truc-ai-agent-cam-nang) đã dựng một agent hoàn chỉnh: model, tools và vòng lặp quyết định. Câu hỏi tiếp theo rất tự nhiên khi agent bắt đầu làm việc thật: một agent có đủ không? Nguyên tắc của bài này khó chịu nhưng đúng: **thường là đủ — và khi không đủ, multi-agent phải trả giá**. Không có nâng cấp miễn phí nào ở đây.
 
@@ -1294,23 +1367,36 @@ Họ "Multi-Agent" trong [all-agentic-architectures](https://github.com/FareedKh
 
 Kiến trúc supervisor — mẫu mà phần code dưới đây dựng — trông như sau:
 
-```
-                     ┌────────────────────────────────┐
-  Người dùng ──────► │           Supervisor           │
-                     │   giữ context, quyết định cuối  │
-                     └────────┬──────────────┬────────┘
-                              │              │
-                  gọi như tool│              │gọi như tool
-                              ▼              ▼
-                      ┌────────────┐   ┌────────────┐
-                      │ Researcher │   │   Writer   │
-                      │ thu số liệu│   │ viết bài   │
-                      └──────┬─────┘   └──────┬─────┘
-                             │                │
-                             └────────┬───────┘
-                                      ▼
-                         kết quả về lại Supervisor
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 544 210" role="img" aria-label="Supervisor: giao việc cho agent chuyên trách như gọi tool, nhận kết quả về rồi quyết định cuối">
+  <defs><marker id="fg7-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 99 60 L 143 60" marker-end="url(#fg7-a)"/>
+  <path class="svg-line" d="M 332 60 L 365 60 Q 373 60 373 52 L 373 34 Q 373 26 381 26 L 414 26" marker-end="url(#fg7-a)"/>
+  <path class="svg-line" d="M 332 60 L 365 60 Q 373 60 373 68 L 373 86 Q 373 94 381 94 L 414 94" marker-end="url(#fg7-a)"/>
+  <path class="svg-line svg-line--back" d="M 465 52 L 465 132 Q 465 140 457 140 L 246 140 Q 238 140 238 132 L 238 86" marker-end="url(#fg7-a)"/>
+  <path class="svg-line svg-line--back" d="M 452 120 L 452 147 Q 452 155 444 155 L 198 155 Q 190 155 190 147 L 190 86" marker-end="url(#fg7-a)"/>
+  <rect class="svg-labelmask" x="332" y="16" width="74" height="19"/>
+  <text class="svg-edgelabel" x="369" y="28" text-anchor="middle">gọi như tool</text>
+  <rect class="svg-labelmask" x="332" y="84" width="74" height="19"/>
+  <text class="svg-edgelabel" x="369" y="96" text-anchor="middle">gọi như tool</text>
+  <rect class="svg-labelmask" x="310" y="130" width="83" height="19"/>
+  <text class="svg-edgelabel" x="351" y="142" text-anchor="middle">kết quả về lại</text>
+  <rect class="svg-labelmask" x="279" y="162" width="83" height="19"/>
+  <text class="svg-edgelabel" x="321" y="174" text-anchor="middle">kết quả về lại</text>
+  <rect class="svg-box" x="0" y="42" width="99" height="37" rx="8"/>
+  <text x="50" y="56" text-anchor="middle">Người dùng</text>
+  <rect class="svg-box" x="143" y="34" width="189" height="52" rx="8"/>
+  <text x="238" y="49" text-anchor="middle">Supervisor</text>
+  <text class="svg-sub" x="238" y="66" text-anchor="middle">giữ context · quyết định cuối</text>
+  <rect class="svg-box" x="414" y="0" width="102" height="52" rx="8"/>
+  <text x="465" y="15" text-anchor="middle">Researcher</text>
+  <text class="svg-sub" x="465" y="32" text-anchor="middle">thu số liệu</text>
+  <rect class="svg-box" x="414" y="68" width="75" height="52" rx="8"/>
+  <text x="452" y="83" text-anchor="middle">Writer</text>
+  <text class="svg-sub" x="452" y="100" text-anchor="middle">viết bài</text>
+</svg>
+  <figcaption>Supervisor: giao việc cho agent chuyên trách như gọi tool, nhận kết quả về rồi quyết định cuối</figcaption>
+</figure>
 
 Hai mũi tên xuống là hai lời gọi tool; hai đường về là hai kết quả trả về. Không có cạnh nối Researcher với Writer — mọi luồng dữ liệu đi qua supervisor. Đây là lý do supervisor dễ debug hơn handoff: toàn bộ lịch sử nằm ở một chỗ.
 
@@ -1505,7 +1591,7 @@ Chạy ví dụ trên, supervisor làm đúng ba bước: gọi researcher, nh�
 
 ---
 
-06. RAG trong agent: từ Agentic RAG đến GraphRAG — ≈14 phút
+06. RAG trong agent: từ Agentic RAG đến GraphRAG
 
 Bài [Nền tảng agent và agent loop](/bai-viet/kien-truc-ai-agent-cam-nang) đã dựng agent với vòng lặp tools; bài [Multi-agent orchestration](/bai-viet/kien-truc-ai-agent-cam-nang) đã tách đội agent. Bài này quay về một tool mà gần như mọi hệ agent đều phải có: retrieve dữ liệu. Câu hỏi không phải "RAG là gì" — mà là **ai ra quyết định trong RAG**: pipeline hay agent. Hệ agent hiện đại trả lời: agent. Retrieve chỉ là một tool, và chất lượng câu trả lời phụ thuộc vào việc agent quyết định tool đó thế nào.
 
@@ -1744,27 +1830,46 @@ GraphRAG đáng một bài riêng (đã có: [GraphRAG — knowledge graph cho R
 3. **Community detection.** Thuật toán Leiden chia graph thành các cụm thực thể liên kết chặt, mỗi cụm đại diện một chủ đề tự nhiên.
 4. **Community summaries.** Mỗi cụm được LLM tóm tắt; cụm của cụm cũng được tóm tắt, tạo thành các tầng summary từ nhỏ đến to.
 
-```
-  Tài liệu gốc
-       │
-       ▼
-  chunk văn bản
-       │
-       ▼
-  LLM extract: entities + relations (edges)
-       │
-       ▼
-  Knowledge graph (node = thực thể, edge = quan hệ)
-       │
-       ▼
-  Community detection (Leiden) → cụm thực thể liên quan
-       │
-       ▼
-  Community summaries nhiều tầng (tóm tắt cụm, tóm tắt cụm của cụm)
-       │
-       ├─ Local search: hỏi về thực thể cụ thể → node + cạnh kề + doc gốc
-       └─ Global search: câu hỏi tổng hợp → map-reduce qua summaries
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 560 364" role="img" aria-label="Pipeline GraphRAG: chunk → extract thực thể → knowledge graph → community summaries → local / global search">
+  <defs><marker id="fg8-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 110 26 L 154 26" marker-end="url(#fg8-a)"/>
+  <path class="svg-line" d="M 271 26 L 315 26" marker-end="url(#fg8-a)"/>
+  <path class="svg-line" d="M 408 52 L 408 72 Q 408 80 400 80 L 106 80 Q 98 80 98 88 L 98 108" marker-end="url(#fg8-a)"/>
+  <path class="svg-line" d="M 197 134 L 241 134" marker-end="url(#fg8-a)"/>
+  <path class="svg-line" d="M 351 160 L 351 180 Q 351 188 343 188 L 125 188 Q 117 188 117 196 L 117 250" marker-end="url(#fg8-a)"/>
+  <path class="svg-line" d="M 234 276 L 292 276 Q 300 276 300 284 L 300 302 Q 300 310 308 310 L 366 310" marker-end="url(#fg8-a)"/>
+  <path class="svg-line" d="M 234 276 L 292 276 Q 300 276 300 268 L 300 250 Q 300 242 308 242 L 366 242" marker-end="url(#fg8-a)"/>
+  <rect class="svg-labelmask" x="255" y="294" width="103" height="32"/>
+  <text class="svg-edgelabel" x="306" y="305" text-anchor="middle">hỏi về thực thể cụ</text>
+  <text class="svg-edgelabel" x="306" y="318" text-anchor="middle">thể</text>
+  <rect class="svg-labelmask" x="264" y="232" width="94" height="19"/>
+  <text class="svg-edgelabel" x="311" y="244" text-anchor="middle">câu hỏi tổng hợp</text>
+  <rect class="svg-box" x="0" y="8" width="110" height="37" rx="8"/>
+  <text x="55" y="22" text-anchor="middle">Tài liệu gốc</text>
+  <rect class="svg-box" x="154" y="8" width="117" height="37" rx="8"/>
+  <text x="212" y="22" text-anchor="middle">Chunk văn bản</text>
+  <rect class="svg-box" x="315" y="0" width="185" height="52" rx="8"/>
+  <text x="408" y="15" text-anchor="middle">LLM extract</text>
+  <text class="svg-sub" x="408" y="32" text-anchor="middle">entities + relations (edges)</text>
+  <rect class="svg-box" x="0" y="108" width="197" height="52" rx="8"/>
+  <text x="98" y="123" text-anchor="middle">Knowledge graph</text>
+  <text class="svg-sub" x="98" y="140" text-anchor="middle">node = thực thể · edge = quan hệ</text>
+  <rect class="svg-box" x="241" y="108" width="220" height="52" rx="8"/>
+  <text x="351" y="123" text-anchor="middle">Community detection (Leiden)</text>
+  <text class="svg-sub" x="351" y="140" text-anchor="middle">cụm thực thể liên quan</text>
+  <rect class="svg-box" x="0" y="250" width="234" height="52" rx="8"/>
+  <text x="117" y="265" text-anchor="middle">Community summaries nhiều tầng</text>
+  <text class="svg-sub" x="117" y="282" text-anchor="middle">tóm tắt cụm, tóm tắt của cụm</text>
+  <rect class="svg-box" x="366" y="284" width="156" height="52" rx="8"/>
+  <text x="444" y="299" text-anchor="middle">Local search</text>
+  <text class="svg-sub" x="444" y="316" text-anchor="middle">node + cạnh kề + doc gốc</text>
+  <rect class="svg-box" x="366" y="216" width="166" height="52" rx="8"/>
+  <text x="449" y="231" text-anchor="middle">Global search</text>
+  <text class="svg-sub" x="449" y="248" text-anchor="middle">map-reduce qua summaries</text>
+</svg>
+  <figcaption>Pipeline GraphRAG: chunk → extract thực thể → knowledge graph → community summaries → local / global search</figcaption>
+</figure>
 
 Trade-off nằm rõ ở hai đầu. **Đầu index:** mỗi chunk cần ít nhất một lần gọi LLM để extract, cộng thêm tóm tắt mỗi cụm — đắt hơn vector index nhiều lần, và phải chạy lại mỗi khi tài liệu thay đổi. **Đầu query:** global search đi qua toàn bộ summaries bằng map-reduce, đắt hơn một lần vector search. Đổi lại là khả năng trả lời câu hỏi tổng hợp quan hệ mà vector RAG trả lời sai hoặc hụt — các dữ kiện rải rác được gom vào summary trước khi gặp câu hỏi, không phải lúc gặp câu hỏi.
 

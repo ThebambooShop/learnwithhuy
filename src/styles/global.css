@@ -2117,6 +2117,15 @@ html[data-theme='dark'] .quiz details .q-answer strong { color: #a5d6a7; }
   to { stroke-dashoffset: -280; }
 }
 
+/* --- Flowchart sinh từ figgen (tools/figgen.py) --- */
+.fig-svg .svg-arrowhead { fill: var(--accent); }
+.fig-svg .svg-line--back { stroke: var(--muted); stroke-dasharray: 5 4; }
+.fig-svg .svg-line--open { stroke: var(--muted); }
+.fig-svg .svg-labelmask { fill: var(--surface); }
+.fig-svg .svg-edgelabel { fill: var(--muted); font-size: 10.5px; font-weight: 500; }
+.fig-svg .svg-cluster { fill: var(--accent-soft); fill-opacity: 0.35; stroke: var(--border); }
+.fig-svg .svg-cluster-title { fill: var(--muted); font-size: 12px; font-weight: 700; }
+
 /* --- Stair: thang leo prompt → RAG → fine-tuning --- */
 .stair { display: grid; gap: 0.5rem; }
 

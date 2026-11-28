@@ -200,15 +200,35 @@ Hãy nhìn qua vài công cụ bạn đã biết:
 
 Một harness có năm hệ thống phụ:
 
-```mermaid
-flowchart LR
-    Rules["Quy tắc dự án<br/>AGENTS.md / CLAUDE.md"] --> Agent["AI Agent"]
-    State["Tiến độ và git<br/>PROGRESS.md / commits"] --> Agent
-    Agent --> Tools["Công cụ<br/>shell / files / tests"]
-    Tools --> Env["Runtime<br/>deps / services / versions"]
-    Env --> Checks["Kết quả kiểm tra<br/>test / lint / build"]
-    Checks --> Agent
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 509 256" role="img" aria-label="Mô hình harness năm hệ thống phụ">
+  <defs><marker id="fg1-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 162 26 L 176 26 Q 184 26 184 34 L 184 52 Q 184 60 192 60 L 206 60" marker-end="url(#fg1-a)"/>
+  <path class="svg-line" d="M 158 94 L 172 94 Q 180 94 180 86 L 180 59 Q 180 51 188 51 L 206 51" marker-end="url(#fg1-a)"/>
+  <path class="svg-line" d="M 294 60 L 338 60" marker-end="url(#fg1-a)"/>
+  <path class="svg-line" d="M 410 86 L 410 140 Q 410 148 402 148 L 94 148 Q 86 148 86 156 L 86 176" marker-end="url(#fg1-a)"/>
+  <path class="svg-line" d="M 172 202 L 216 202" marker-end="url(#fg1-a)"/>
+  <path class="svg-line svg-line--back" d="M 284 228 L 284 156 Q 284 148 276 148 L 258 148 Q 250 148 250 140 L 250 79" marker-end="url(#fg1-a)"/>
+  <rect class="svg-box" x="0" y="0" width="162" height="52" rx="8"/>
+  <text x="81" y="15" text-anchor="middle">Quy tắc dự án</text>
+  <text class="svg-sub" x="81" y="32" text-anchor="middle">AGENTS.md / CLAUDE.md</text>
+  <rect class="svg-box" x="206" y="42" width="88" height="37" rx="8"/>
+  <text x="250" y="56" text-anchor="middle">AI Agent</text>
+  <rect class="svg-box" x="0" y="68" width="158" height="52" rx="8"/>
+  <text x="79" y="83" text-anchor="middle">Tiến độ và git</text>
+  <text class="svg-sub" x="79" y="100" text-anchor="middle">PROGRESS.md / commits</text>
+  <rect class="svg-box" x="338" y="34" width="143" height="52" rx="8"/>
+  <text x="410" y="49" text-anchor="middle">Công cụ</text>
+  <text class="svg-sub" x="410" y="66" text-anchor="middle">shell / files / tests</text>
+  <rect class="svg-box" x="0" y="176" width="172" height="52" rx="8"/>
+  <text x="86" y="191" text-anchor="middle">Runtime</text>
+  <text class="svg-sub" x="86" y="208" text-anchor="middle">deps / services / versions</text>
+  <rect class="svg-box" x="216" y="176" width="136" height="52" rx="8"/>
+  <text x="284" y="191" text-anchor="middle">Kết quả kiểm tra</text>
+  <text class="svg-sub" x="284" y="208" text-anchor="middle">test / lint / build</text>
+</svg>
+  <figcaption>Mô hình harness năm hệ thống phụ</figcaption>
+</figure>
 
 **Hệ thống phụ Hướng dẫn**: Tạo `AGENTS.md` (hoặc `CLAUDE.md`) chứa tổng quan và mục đích dự án, tech stack cùng phiên bản, các lệnh chạy lần đầu, các ràng buộc cứng không thể thương lượng, và liên kết đến tài liệu chi tiết hơn.
 
@@ -296,33 +316,80 @@ Bạn có thể nghĩ: "Nhóm mình nhỏ, kiến thức nằm trong đầu mọ
 
 #### Khả năng hiển thị kiến thức
 
-```mermaid
-flowchart LR
-    Slack["Quy tắc trong Slack"] --> Write["Viết vào tệp repo<br/>AGENTS.md / ARCHITECTURE.md / PROGRESS.md"]
-    Confluence["Quy tắc trong Confluence"] --> Write
-    Heads["Quy tắc trong đầu kỹ sư"] --> Write
-    Jira["Quy tắc trong Jira"] --> Write
-    Write --> Repo["Tệp trong kho lưu trữ"]
-    Repo --> Agent["Phiên agent mới<br/>đọc trực tiếp từ repo"]
-    Warning["Nếu quy tắc không nằm trong repo,<br/>agent không thể thấy"] --> Agent
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 609 400" role="img" aria-label="Khả năng hiển thị kiến thức">
+  <defs><marker id="fg2-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 158 178 L 172 178 Q 180 178 180 170 L 180 140 Q 180 132 188 132 L 289 132" marker-end="url(#fg2-a)"/>
+  <path class="svg-line" d="M 193 18 L 207 18 Q 215 18 215 26 L 215 111 Q 215 119 223 119 L 289 119" marker-end="url(#fg2-a)"/>
+  <path class="svg-line" d="M 180 72 L 194 72 Q 202 72 202 80 L 202 137 Q 202 145 210 145 L 289 145" marker-end="url(#fg2-a)"/>
+  <path class="svg-line" d="M 151 124 L 167 124 Q 173 124 173 118 L 173 118 Q 173 112 179 112 L 289 112" marker-end="url(#fg2-a)"/>
+  <path class="svg-line" d="M 435 158 L 435 284 Q 435 292 427 292 L 92 292 Q 84 292 84 300 L 84 328" marker-end="url(#fg2-a)"/>
+  <path class="svg-line" d="M 168 346 L 212 346" marker-end="url(#fg2-a)"/>
+  <path class="svg-line" d="M 122 264 L 122 284 Q 122 292 130 292 L 277 292 Q 285 292 285 300 L 285 320" marker-end="url(#fg2-a)"/>
+  <rect class="svg-box" x="0" y="159" width="158" height="37" rx="8"/>
+  <text x="79" y="174" text-anchor="middle">Quy tắc trong Slack</text>
+  <rect class="svg-box" x="289" y="106" width="292" height="52" rx="8"/>
+  <text x="435" y="121" text-anchor="middle">Viết vào tệp repo</text>
+  <text class="svg-sub" x="435" y="138" text-anchor="middle">AGENTS.md / ARCHITECTURE.md / PROGRESS.md</text>
+  <rect class="svg-box" x="0" y="0" width="193" height="37" rx="8"/>
+  <text x="96" y="14" text-anchor="middle">Quy tắc trong Confluence</text>
+  <rect class="svg-box" x="0" y="53" width="180" height="37" rx="8"/>
+  <text x="90" y="68" text-anchor="middle">Quy tắc trong đầu kỹ sư</text>
+  <rect class="svg-box" x="0" y="106" width="151" height="37" rx="8"/>
+  <text x="76" y="120" text-anchor="middle">Quy tắc trong Jira</text>
+  <rect class="svg-box" x="0" y="328" width="168" height="37" rx="8"/>
+  <text x="84" y="342" text-anchor="middle">Tệp trong kho lưu trữ</text>
+  <rect class="svg-box" x="212" y="320" width="146" height="52" rx="8"/>
+  <text x="285" y="335" text-anchor="middle">Phiên agent mới</text>
+  <text class="svg-sub" x="285" y="352" text-anchor="middle">đọc trực tiếp từ repo</text>
+  <rect class="svg-box" x="0" y="212" width="245" height="52" rx="8"/>
+  <text x="122" y="227" text-anchor="middle">Nếu quy tắc không nằm trong repo,</text>
+  <text class="svg-sub" x="122" y="244" text-anchor="middle">agent không thể thấy</text>
+</svg>
+  <figcaption>Khả năng hiển thị kiến thức</figcaption>
+</figure>
 
 Làm sao kiểm tra bản đồ đã đủ tốt chưa? Hãy chạy "bài kiểm tra phiên mới" (fresh session test): mở một phiên agent hoàn toàn mới, chỉ cung cấp nội dung repo, rồi xem nó có trả lời được năm câu hỏi cơ bản hay không.
 
-```mermaid
-flowchart TB
-    Q1["Hệ thống này là gì?"] --> A1["AGENTS.md / README"]
-    Q2["Được tổ chức ra sao?"] --> A2["ARCHITECTURE.md / tài liệu module"]
-    Q3["Chạy nó như thế nào?"] --> A3["Makefile / init.sh / package scripts"]
-    Q4["Xác minh nó bằng cách nào?"] --> A4["Lệnh test, lint, check"]
-    Q5["Hiện tại đang ở đâu?"] --> A5["PROGRESS.md / feature list / git history"]
-
-    A1 --> Ready["Một phiên mới có thể bắt tay vào làm<br/>mà không cần hỏi con người"]
-    A2 --> Ready
-    A3 --> Ready
-    A4 --> Ready
-    A5 --> Ready
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 573 385" role="img" aria-label="Khả năng hiển thị kiến thức">
+  <defs><marker id="fg3-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 152 18 L 243 18" marker-end="url(#fg3-a)"/>
+  <path class="svg-line" d="M 159 72 L 243 72" marker-end="url(#fg3-a)"/>
+  <path class="svg-line" d="M 159 124 L 243 124" marker-end="url(#fg3-a)"/>
+  <path class="svg-line" d="M 199 178 L 243 178" marker-end="url(#fg3-a)"/>
+  <path class="svg-line" d="M 159 230 L 243 230" marker-end="url(#fg3-a)"/>
+  <path class="svg-line" d="M 326 37 L 326 269 Q 326 277 318 277 L 140 277 Q 132 277 132 285 L 132 305" marker-end="url(#fg3-a)"/>
+  <path class="svg-line" d="M 376 90 L 376 269 Q 376 277 368 277 L 74 277 Q 66 277 66 285 L 66 305" marker-end="url(#fg3-a)"/>
+  <path class="svg-line" d="M 376 143 L 376 269 Q 376 277 368 277 L 205 277 Q 197 277 197 285 L 197 305" marker-end="url(#fg3-a)"/>
+  <path class="svg-line" d="M 330 196 L 330 269 Q 330 277 322 277 L 40 277 Q 32 277 32 285 L 32 305" marker-end="url(#fg3-a)"/>
+  <path class="svg-line" d="M 394 249 L 394 269 Q 394 277 386 277 L 239 277 Q 231 277 231 285 L 231 305" marker-end="url(#fg3-a)"/>
+  <rect class="svg-box" x="0" y="0" width="152" height="37" rx="8"/>
+  <text x="76" y="14" text-anchor="middle">Hệ thống này là gì?</text>
+  <rect class="svg-box" x="243" y="0" width="166" height="37" rx="8"/>
+  <text x="326" y="14" text-anchor="middle">AGENTS.md / README</text>
+  <rect class="svg-box" x="0" y="53" width="159" height="37" rx="8"/>
+  <text x="80" y="68" text-anchor="middle">Được tổ chức ra sao?</text>
+  <rect class="svg-box" x="243" y="53" width="266" height="37" rx="8"/>
+  <text x="376" y="68" text-anchor="middle">ARCHITECTURE.md / tài liệu module</text>
+  <rect class="svg-box" x="0" y="106" width="159" height="37" rx="8"/>
+  <text x="80" y="120" text-anchor="middle">Chạy nó như thế nào?</text>
+  <rect class="svg-box" x="243" y="106" width="265" height="37" rx="8"/>
+  <text x="376" y="120" text-anchor="middle">Makefile / init.sh / package scripts</text>
+  <rect class="svg-box" x="0" y="159" width="199" height="37" rx="8"/>
+  <text x="100" y="174" text-anchor="middle">Xác minh nó bằng cách nào?</text>
+  <rect class="svg-box" x="243" y="159" width="174" height="37" rx="8"/>
+  <text x="330" y="174" text-anchor="middle">Lệnh test, lint, check</text>
+  <rect class="svg-box" x="0" y="212" width="159" height="37" rx="8"/>
+  <text x="80" y="226" text-anchor="middle">Hiện tại đang ở đâu?</text>
+  <rect class="svg-box" x="243" y="212" width="302" height="37" rx="8"/>
+  <text x="394" y="226" text-anchor="middle">PROGRESS.md / feature list / git history</text>
+  <rect class="svg-box" x="0" y="305" width="263" height="52" rx="8"/>
+  <text x="132" y="320" text-anchor="middle">Một phiên mới có thể bắt tay vào làm</text>
+  <text class="svg-sub" x="132" y="337" text-anchor="middle">mà không cần hỏi con người</text>
+</svg>
+  <figcaption>Khả năng hiển thị kiến thức</figcaption>
+</figure>
 
 Nếu nó không trả lời được, bản đồ của bạn đang có lỗ hổng. Chỗ nào bản đồ trống, agent phải đoán. Đoán sai biến thành bug, đoán quá nhiều làm lãng phí ngữ cảnh. Và mỗi phiên mới lại đoán lại từ đầu. Chi phí đoán bao giờ cũng đắt hơn rất nhiều so với chi phí vẽ bản đồ cho đúng ngay từ đầu.
 
@@ -439,24 +506,60 @@ Phản ứng này hoàn toàn tự nhiên. "Thêm quy tắc" mỗi khi có sự 
 
 #### Kiến trúc hướng dẫn
 
-```mermaid
-flowchart LR
-    Mono["Một AGENTS.md khổng lồ"] --> MonoLoad["Sửa lỗi nhỏ cũng phải<br/>đọc hết quy tắc triển khai và ghi chú cũ"]
-    MonoLoad --> MonoRisk["Quy tắc cốt tử chôn ở giữa<br/>rất dễ bị bỏ sót"]
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 518 324" role="img" aria-label="Kiến trúc hướng dẫn">
+  <defs><marker id="fg4-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 186 34 L 204 34 Q 208 34 208 30 L 208 30 Q 208 26 212 26 L 230 26" marker-end="url(#fg4-a)"/>
+  <path class="svg-line" d="M 354 52 L 354 140 Q 354 148 346 148 L 107 148 Q 99 148 99 156 L 99 176" marker-end="url(#fg4-a)"/>
+  <path class="svg-line" d="M 159 86 L 177 86 Q 181 86 181 90 L 181 90 Q 181 94 185 94 L 230 94" marker-end="url(#fg4-a)"/>
+  <path class="svg-line" d="M 360 120 L 360 140 Q 360 148 352 148 L 143 148 Q 135 148 135 156 L 135 244" marker-end="url(#fg4-a)"/>
+  <rect class="svg-box" x="0" y="15" width="186" height="37" rx="8"/>
+  <text x="93" y="30" text-anchor="middle">Một AGENTS.md khổng lồ</text>
+  <rect class="svg-box" x="230" y="0" width="247" height="52" rx="8"/>
+  <text x="354" y="15" text-anchor="middle">Sửa lỗi nhỏ cũng phải</text>
+  <text class="svg-sub" x="354" y="32" text-anchor="middle">đọc hết quy tắc triển khai và ghi chú cũ</text>
+  <rect class="svg-box" x="0" y="176" width="198" height="52" rx="8"/>
+  <text x="99" y="191" text-anchor="middle">Quy tắc cốt tử chôn ở giữa</text>
+  <text class="svg-sub" x="99" y="208" text-anchor="middle">rất dễ bị bỏ sót</text>
+  <rect class="svg-box" x="0" y="68" width="159" height="37" rx="8"/>
+  <text x="80" y="82" text-anchor="middle">AGENTS.md ngắn gọn</text>
+  <rect class="svg-box" x="230" y="68" width="260" height="52" rx="8"/>
+  <text x="360" y="83" text-anchor="middle">Chỉ đọc tài liệu API / DB / testing</text>
+  <text class="svg-sub" x="360" y="100" text-anchor="middle">khi tác vụ này cần đến chúng</text>
+  <rect class="svg-box" x="0" y="244" width="270" height="52" rx="8"/>
+  <text x="135" y="259" text-anchor="middle">Còn dư ngữ cảnh hơn cho việc đọc code</text>
+  <text class="svg-sub" x="135" y="276" text-anchor="middle">và xác minh</text>
+</svg>
+  <figcaption>Kiến trúc hướng dẫn</figcaption>
+</figure>
 
-    Router["AGENTS.md ngắn gọn"] --> Topics["Chỉ đọc tài liệu API / DB / testing<br/>khi tác vụ này cần đến chúng"]
-    Topics --> RoutedResult["Còn dư ngữ cảnh hơn cho việc đọc code<br/>và xác minh"]
-```
-
-```mermaid
-flowchart TB
-    File["Tệp hướng dẫn 600 dòng"] --> Top["Phần đầu<br/>khởi động nhanh + ràng buộc cứng"]
-    File --> Mid["Phần giữa<br/>quy tắc bảo mật ở dòng 300"]
-    File --> Bot["Phần cuối<br/>danh sách kiểm tra rõ ràng"]
-    Top --> Seen["Xác suất nhớ lại cao"]
-    Bot --> Seen
-    Mid --> Missed["Xác suất cao bị loãng hoặc bỏ qua"]
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 456 362" role="img" aria-label="Kiến trúc hướng dẫn">
+  <defs><marker id="fg5-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 179 94 L 193 94 Q 201 94 201 102 L 201 154 Q 201 162 209 162 L 223 162" marker-end="url(#fg5-a)"/>
+  <path class="svg-line" d="M 179 94 L 223 94" marker-end="url(#fg5-a)"/>
+  <path class="svg-line" d="M 179 94 L 193 94 Q 201 94 201 86 L 201 34 Q 201 26 209 26 L 223 26" marker-end="url(#fg5-a)"/>
+  <path class="svg-line" d="M 326 188 L 326 208 Q 326 216 318 216 L 88 216 Q 80 216 80 224 L 80 244" marker-end="url(#fg5-a)"/>
+  <path class="svg-line" d="M 310 52 L 310 208 Q 310 216 302 216 L 48 216 Q 40 216 40 224 L 40 244" marker-end="url(#fg5-a)"/>
+  <path class="svg-line" d="M 310 120 L 310 208 Q 310 216 302 216 L 130 216 Q 122 216 122 224 L 122 297" marker-end="url(#fg5-a)"/>
+  <rect class="svg-box" x="0" y="76" width="179" height="37" rx="8"/>
+  <text x="90" y="90" text-anchor="middle">Tệp hướng dẫn 600 dòng</text>
+  <rect class="svg-box" x="223" y="136" width="205" height="52" rx="8"/>
+  <text x="326" y="151" text-anchor="middle">Phần đầu</text>
+  <text class="svg-sub" x="326" y="168" text-anchor="middle">khởi động nhanh + ràng buộc cứng</text>
+  <rect class="svg-box" x="223" y="68" width="174" height="52" rx="8"/>
+  <text x="310" y="83" text-anchor="middle">Phần giữa</text>
+  <text class="svg-sub" x="310" y="100" text-anchor="middle">quy tắc bảo mật ở dòng 300</text>
+  <rect class="svg-box" x="223" y="0" width="173" height="52" rx="8"/>
+  <text x="310" y="15" text-anchor="middle">Phần cuối</text>
+  <text class="svg-sub" x="310" y="32" text-anchor="middle">danh sách kiểm tra rõ ràng</text>
+  <rect class="svg-box" x="0" y="244" width="161" height="37" rx="8"/>
+  <text x="80" y="258" text-anchor="middle">Xác suất nhớ lại cao</text>
+  <rect class="svg-box" x="0" y="297" width="244" height="37" rx="8"/>
+  <text x="122" y="312" text-anchor="middle">Xác suất cao bị loãng hoặc bỏ qua</text>
+</svg>
+  <figcaption>Kiến trúc hướng dẫn</figcaption>
+</figure>
 
 #### Cách chia
 
@@ -559,30 +662,66 @@ Nghiên cứu về long-running agent của Anthropic quan sát thấy một đi
 
 Không có tệp lưu trữ trạng thái, mỗi phiên mới đều phải bắt đầu lại từ đầu:
 
-```mermaid
-flowchart LR
-    S1["Phiên 1<br/>tính năng đang làm dở"] --> End1["Ngữ cảnh gần đầy<br/>phiên kết thúc"]
-    End1 --> S2["Phiên 2 mở mới hoàn toàn"]
-    S2 --> Guess["Đọc lại thư mục, chạy lại test,<br/>đoán vì sao code viết thế này"]
-    Guess --> Drift["Công việc bị lặp lại<br/>phục hồi rất chậm"]
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 586 188" role="img" aria-label="Luồng liên tục giữa các phiên">
+  <defs><marker id="fg6-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 146 26 L 190 26" marker-end="url(#fg6-a)"/>
+  <path class="svg-line" d="M 326 26 L 370 26" marker-end="url(#fg6-a)"/>
+  <path class="svg-line" d="M 464 45 L 464 72 Q 464 80 456 80 L 122 80 Q 114 80 114 88 L 114 108" marker-end="url(#fg6-a)"/>
+  <path class="svg-line" d="M 229 134 L 273 134" marker-end="url(#fg6-a)"/>
+  <rect class="svg-box" x="0" y="0" width="146" height="52" rx="8"/>
+  <text x="73" y="15" text-anchor="middle">Phiên 1</text>
+  <text class="svg-sub" x="73" y="32" text-anchor="middle">tính năng đang làm dở</text>
+  <rect class="svg-box" x="190" y="0" width="136" height="52" rx="8"/>
+  <text x="258" y="15" text-anchor="middle">Ngữ cảnh gần đầy</text>
+  <text class="svg-sub" x="258" y="32" text-anchor="middle">phiên kết thúc</text>
+  <rect class="svg-box" x="370" y="8" width="188" height="37" rx="8"/>
+  <text x="464" y="22" text-anchor="middle">Phiên 2 mở mới hoàn toàn</text>
+  <rect class="svg-box" x="0" y="108" width="229" height="52" rx="8"/>
+  <text x="114" y="123" text-anchor="middle">Đọc lại thư mục, chạy lại test,</text>
+  <text class="svg-sub" x="114" y="140" text-anchor="middle">đoán vì sao code viết thế này</text>
+  <rect class="svg-box" x="273" y="108" width="161" height="52" rx="8"/>
+  <text x="354" y="123" text-anchor="middle">Công việc bị lặp lại</text>
+  <text class="svg-sub" x="354" y="140" text-anchor="middle">phục hồi rất chậm</text>
+</svg>
+  <figcaption>Luồng liên tục giữa các phiên</figcaption>
+</figure>
 
 Khi có tệp lưu trữ trạng thái, phiên mới nối tiếp nhanh chóng:
 
-```mermaid
-flowchart LR
-    Work["Công việc phiên 1"] --> Progress["PROGRESS.md<br/>xong / đang làm / bước tiếp theo"]
-    Work --> Decisions["DECISIONS.md<br/>vì sao chọn cách tiếp cận này"]
-    Work --> Verify["Ghi chú xác minh<br/>test nào pass và fail"]
-    Work --> Commit["Git checkpoint<br/>trạng thái repo chính xác"]
-
-    Progress --> Rebuild["Tái thiết lập phiên 2"]
-    Decisions --> Rebuild
-    Verify --> Rebuild
-    Commit --> Rebuild
-
-    Rebuild --> Resume["Phiên mới nối tiếp nhanh chóng"]
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 630 377" role="img" aria-label="Luồng liên tục giữa các phiên">
+  <defs><marker id="fg7-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 144 128 L 158 128 Q 166 128 166 136 L 166 154 Q 166 162 174 162 L 188 162" marker-end="url(#fg7-a)"/>
+  <path class="svg-line" d="M 144 128 L 158 128 Q 166 128 166 120 L 166 102 Q 166 94 174 94 L 188 94" marker-end="url(#fg7-a)"/>
+  <path class="svg-line" d="M 144 128 L 158 128 Q 166 128 166 136 L 166 222 Q 166 230 174 230 L 188 230" marker-end="url(#fg7-a)"/>
+  <path class="svg-line" d="M 144 128 L 158 128 Q 166 128 166 120 L 166 34 Q 166 26 174 26 L 188 26" marker-end="url(#fg7-a)"/>
+  <path class="svg-line" d="M 389 162 L 403 162 Q 411 162 411 154 L 411 136 Q 411 128 419 128 L 433 128" marker-end="url(#fg7-a)"/>
+  <path class="svg-line" d="M 377 94 L 391 94 Q 399 94 399 102 L 399 111 Q 399 119 407 119 L 433 119" marker-end="url(#fg7-a)"/>
+  <path class="svg-line" d="M 334 230 L 348 230 Q 356 230 356 222 L 356 146 Q 356 138 364 138 L 433 138" marker-end="url(#fg7-a)"/>
+  <path class="svg-line" d="M 357 26 L 371 26 Q 379 26 379 34 L 379 106 Q 379 114 387 114 L 433 114" marker-end="url(#fg7-a)"/>
+  <path class="svg-line" d="M 518 147 L 518 276 Q 518 284 510 284 L 122 284 Q 114 284 114 292 L 114 312" marker-end="url(#fg7-a)"/>
+  <rect class="svg-box" x="0" y="110" width="144" height="37" rx="8"/>
+  <text x="72" y="124" text-anchor="middle">Công việc phiên 1</text>
+  <rect class="svg-box" x="188" y="136" width="201" height="52" rx="8"/>
+  <text x="288" y="151" text-anchor="middle">PROGRESS.md</text>
+  <text class="svg-sub" x="288" y="168" text-anchor="middle">xong / đang làm / bước tiếp theo</text>
+  <rect class="svg-box" x="188" y="68" width="189" height="52" rx="8"/>
+  <text x="282" y="83" text-anchor="middle">DECISIONS.md</text>
+  <text class="svg-sub" x="282" y="100" text-anchor="middle">vì sao chọn cách tiếp cận này</text>
+  <rect class="svg-box" x="188" y="204" width="146" height="52" rx="8"/>
+  <text x="261" y="219" text-anchor="middle">Ghi chú xác minh</text>
+  <text class="svg-sub" x="261" y="236" text-anchor="middle">test nào pass và fail</text>
+  <rect class="svg-box" x="188" y="0" width="169" height="52" rx="8"/>
+  <text x="272" y="15" text-anchor="middle">Git checkpoint</text>
+  <text class="svg-sub" x="272" y="32" text-anchor="middle">trạng thái repo chính xác</text>
+  <rect class="svg-box" x="433" y="110" width="169" height="37" rx="8"/>
+  <text x="518" y="124" text-anchor="middle">Tái thiết lập phiên 2</text>
+  <rect class="svg-box" x="0" y="312" width="229" height="37" rx="8"/>
+  <text x="114" y="326" text-anchor="middle">Phiên mới nối tiếp nhanh chóng</text>
+</svg>
+  <figcaption>Luồng liên tục giữa các phiên</figcaption>
+</figure>
 
 #### Các khái niệm cốt lõi
 
@@ -734,21 +873,41 @@ Khi trộn khởi tạo với triển khai, agent đối mặt bài toán tối 
 
 #### Vòng đời khởi tạo
 
-```mermaid
-flowchart TB
-    subgraph Wrong["Phiên hỗn hợp (sai)"]
-        W1["Bắt đầu ngay vào code tính năng"] --> W2["Phát hiện env và test thiếu sót giữa chừng"]
-        W2 --> W3["Tích tụ code chưa xác minh"]
-        W3 --> W4["Phiên sau phải khám phá lại trạng thái dự án"]
-    end
-
-    subgraph Right["Khởi tạo riêng biệt (đúng)"]
-        R1["Phiên 1: môi trường chạy được"] --> R2["Test mẫu pass"]
-        R2 --> R3["Viết startup checklist + danh sách tác vụ"]
-        R3 --> R4["Commit checkpoint sạch"]
-        R4 --> R5["Phiên sau bắt đầu thẳng vào tác vụ đã xác minh"]
-    end
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 642 497" role="img" aria-label="Vòng đời khởi tạo">
+  <defs><marker id="fg8-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="svg-cluster" x="0" y="0" width="614" height="172" rx="10"/>
+  <text class="svg-cluster-title" x="16" y="20">Phiên hỗn hợp (sai)</text>
+  <rect class="svg-cluster" x="0" y="204" width="555" height="265" rx="10"/>
+  <text class="svg-cluster-title" x="16" y="224">Khởi tạo riêng biệt (đúng)</text>
+  <path class="svg-line" d="M 249 48 L 293 48" marker-end="url(#fg8-a)"/>
+  <path class="svg-line" d="M 446 67 L 446 291 Q 446 299 438 299 L 124 299 Q 116 299 116 291 L 116 123" marker-end="url(#fg8-a)"/>
+  <path class="svg-line" d="M 217 142 L 261 142" marker-end="url(#fg8-a)"/>
+  <path class="svg-line" d="M 237 252 L 281 252" marker-end="url(#fg8-a)"/>
+  <path class="svg-line" d="M 340 271 L 340 291 Q 340 299 332 299 L 174 299 Q 166 299 166 307 L 166 327" marker-end="url(#fg8-a)"/>
+  <path class="svg-line" d="M 315 346 L 359 346" marker-end="url(#fg8-a)"/>
+  <path class="svg-line" d="M 449 364 L 449 384 Q 449 392 441 392 L 188 392 Q 180 392 180 400 L 180 420" marker-end="url(#fg8-a)"/>
+  <rect class="svg-box" x="16" y="30" width="233" height="37" rx="8"/>
+  <text x="132" y="44" text-anchor="middle">Bắt đầu ngay vào code tính năng</text>
+  <rect class="svg-box" x="293" y="30" width="305" height="37" rx="8"/>
+  <text x="446" y="44" text-anchor="middle">Phát hiện env và test thiếu sót giữa chừng</text>
+  <rect class="svg-box" x="16" y="123" width="201" height="37" rx="8"/>
+  <text x="116" y="138" text-anchor="middle">Tích tụ code chưa xác minh</text>
+  <rect class="svg-box" x="261" y="123" width="316" height="37" rx="8"/>
+  <text x="419" y="138" text-anchor="middle">Phiên sau phải khám phá lại trạng thái dự án</text>
+  <rect class="svg-box" x="16" y="234" width="221" height="37" rx="8"/>
+  <text x="126" y="248" text-anchor="middle">Phiên 1: môi trường chạy được</text>
+  <rect class="svg-box" x="281" y="234" width="117" height="37" rx="8"/>
+  <text x="340" y="248" text-anchor="middle">Test mẫu pass</text>
+  <rect class="svg-box" x="16" y="327" width="299" height="37" rx="8"/>
+  <text x="166" y="342" text-anchor="middle">Viết startup checklist + danh sách tác vụ</text>
+  <rect class="svg-box" x="359" y="327" width="180" height="37" rx="8"/>
+  <text x="449" y="342" text-anchor="middle">Commit checkpoint sạch</text>
+  <rect class="svg-box" x="16" y="420" width="328" height="37" rx="8"/>
+  <text x="180" y="434" text-anchor="middle">Phiên sau bắt đầu thẳng vào tác vụ đã xác minh</text>
+</svg>
+  <figcaption>Vòng đời khởi tạo</figcaption>
+</figure>
 
 #### Chuyện gì xảy ra khi bạn trộn chúng
 
@@ -905,25 +1064,59 @@ Hướng dẫn về long-running agent của Anthropic [yêu cầu coding agent 
 
 #### Quy trình WIP=1
 
-```mermaid
-flowchart LR
-    Queue["Hàng đợi tính năng"] --> Pick["Chọn đúng một tác vụ"]
-    Pick --> Active["Chỉ một mục đang hoạt động"]
-    Active --> Verify["Chạy xác minh end-to-end"]
-    Verify -->|pass| Commit["Commit và mở khóa tác vụ tiếp theo"]
-    Verify -->|fail| Active
-    Commit --> Queue
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 628 158" role="img" aria-label="Quy trình WIP=1">
+  <defs><marker id="fg9-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 150 18 L 194 18" marker-end="url(#fg9-a)"/>
+  <path class="svg-line" d="M 355 18 L 399 18" marker-end="url(#fg9-a)"/>
+  <path class="svg-line" d="M 500 37 L 500 57 Q 500 65 492 65 L 102 65 Q 94 65 94 73 L 94 93" marker-end="url(#fg9-a)"/>
+  <path class="svg-line" d="M 188 112 L 232 112" marker-end="url(#fg9-a)"/>
+  <path class="svg-line svg-line--back" d="M 94 130 L 94 73 Q 94 65 102 65 L 492 65 Q 500 65 500 57 L 500 37" marker-end="url(#fg9-a)"/>
+  <path class="svg-line svg-line--back" d="M 358 130 L 358 73 Q 358 65 350 65 L 83 65 Q 75 65 75 57 L 75 37" marker-end="url(#fg9-a)"/>
+  <rect class="svg-labelmask" x="194" y="102" width="33" height="19"/>
+  <text class="svg-edgelabel" x="210" y="113" text-anchor="middle">pass</text>
+  <rect class="svg-labelmask" x="280" y="56" width="33" height="19"/>
+  <text class="svg-edgelabel" x="297" y="66" text-anchor="middle">fail</text>
+  <rect class="svg-box" x="0" y="0" width="150" height="37" rx="8"/>
+  <text x="75" y="14" text-anchor="middle">Hàng đợi tính năng</text>
+  <rect class="svg-box" x="194" y="0" width="161" height="37" rx="8"/>
+  <text x="274" y="14" text-anchor="middle">Chọn đúng một tác vụ</text>
+  <rect class="svg-box" x="399" y="0" width="201" height="37" rx="8"/>
+  <text x="500" y="14" text-anchor="middle">Chỉ một mục đang hoạt động</text>
+  <rect class="svg-box" x="0" y="93" width="188" height="37" rx="8"/>
+  <text x="94" y="108" text-anchor="middle">Chạy xác minh end-to-end</text>
+  <rect class="svg-box" x="232" y="93" width="251" height="37" rx="8"/>
+  <text x="358" y="108" text-anchor="middle">Commit và mở khóa tác vụ tiếp theo</text>
+</svg>
+  <figcaption>Quy trình WIP=1</figcaption>
+</figure>
 
-```mermaid
-flowchart TB
-    Budget["Ngân sách lý luận khả dụng = C"] --> One["WIP = 1<br/>C / 1 cho mỗi tác vụ"]
-    Budget --> Many["WIP = 5<br/>C / 5 cho mỗi tác vụ"]
-
-    One --> Finish["Một tính năng đạt trạng thái pass"]
-    Many --> Partial["Năm triển khai lửng lơ"]
-    Partial --> VCR["Tỷ lệ hoàn thành xác minh thấp<br/>làm lại nhiều trong phiên sau"]
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 545 294" role="img" aria-label="Quy trình WIP=1">
+  <defs><marker id="fg10-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 223 60 L 237 60 Q 245 60 245 68 L 245 86 Q 245 94 253 94 L 267 94" marker-end="url(#fg10-a)"/>
+  <path class="svg-line" d="M 223 60 L 237 60 Q 245 60 245 52 L 245 34 Q 245 26 253 26 L 267 26" marker-end="url(#fg10-a)"/>
+  <path class="svg-line" d="M 335 120 L 335 140 Q 335 148 327 148 L 132 148 Q 124 148 124 156 L 124 176" marker-end="url(#fg10-a)"/>
+  <path class="svg-line" d="M 335 52 L 335 140 Q 335 148 327 148 L 96 148 Q 88 148 88 156 L 88 229" marker-end="url(#fg10-a)"/>
+  <path class="svg-line" d="M 175 248 L 189 248 Q 197 248 197 240 L 197 229 Q 197 221 205 221 L 291 221" marker-end="url(#fg10-a)"/>
+  <rect class="svg-box" x="0" y="42" width="223" height="37" rx="8"/>
+  <text x="112" y="56" text-anchor="middle">Ngân sách lý luận khả dụng = C</text>
+  <rect class="svg-box" x="267" y="68" width="136" height="52" rx="8"/>
+  <text x="335" y="83" text-anchor="middle">WIP = 1</text>
+  <text class="svg-sub" x="335" y="100" text-anchor="middle">C / 1 cho mỗi tác vụ</text>
+  <rect class="svg-box" x="267" y="0" width="136" height="52" rx="8"/>
+  <text x="335" y="15" text-anchor="middle">WIP = 5</text>
+  <text class="svg-sub" x="335" y="32" text-anchor="middle">C / 5 cho mỗi tác vụ</text>
+  <rect class="svg-box" x="0" y="176" width="247" height="37" rx="8"/>
+  <text x="124" y="190" text-anchor="middle">Một tính năng đạt trạng thái pass</text>
+  <rect class="svg-box" x="0" y="229" width="175" height="37" rx="8"/>
+  <text x="88" y="244" text-anchor="middle">Năm triển khai lửng lơ</text>
+  <rect class="svg-box" x="291" y="195" width="226" height="52" rx="8"/>
+  <text x="404" y="210" text-anchor="middle">Tỷ lệ hoàn thành xác minh thấp</text>
+  <text class="svg-sub" x="404" y="227" text-anchor="middle">làm lại nhiều trong phiên sau</text>
+</svg>
+  <figcaption>Quy trình WIP=1</figcaption>
+</figure>
 
 #### Các khái niệm cốt lõi
 
@@ -1033,28 +1226,71 @@ Hệ quả: phiên mới phải dò ra trạng thái dự án, và có khi lại
 
 #### Máy trạng thái tính năng
 
-```mermaid
-flowchart LR
-    Feature["Một hàng tính năng"] --> Behavior["Hành vi<br/>ví dụ: POST /cart/items trả về 201"]
-    Feature --> Check["Lệnh xác minh<br/>đúng lệnh cần chạy"]
-    Feature --> State["Trạng thái<br/>not_started / active / blocked / passing"]
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 699 216" role="img" aria-label="Máy trạng thái tính năng">
+  <defs><marker id="fg11-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 150 94 L 164 94 Q 172 94 172 86 L 172 34 Q 172 26 180 26 L 194 26" marker-end="url(#fg11-a)"/>
+  <path class="svg-line" d="M 150 94 L 194 94" marker-end="url(#fg11-a)"/>
+  <path class="svg-line" d="M 150 94 L 164 94 Q 172 94 172 102 L 172 154 Q 172 162 180 162 L 194 162" marker-end="url(#fg11-a)"/>
+  <path class="svg-line" d="M 416 26 L 430 26 Q 438 26 438 34 L 438 86 Q 438 94 446 94 L 486 94" marker-end="url(#fg11-a)"/>
+  <path class="svg-line" d="M 324 94 L 340 94 Q 346 94 346 88 L 346 88 Q 346 81 352 81 L 486 81" marker-end="url(#fg11-a)"/>
+  <path class="svg-line" d="M 442 162 L 456 162 Q 464 162 464 154 L 464 115 Q 464 107 472 107 L 486 107" marker-end="url(#fg11-a)"/>
+  <rect class="svg-box" x="0" y="76" width="150" height="37" rx="8"/>
+  <text x="75" y="90" text-anchor="middle">Một hàng tính năng</text>
+  <rect class="svg-box" x="194" y="0" width="222" height="52" rx="8"/>
+  <text x="305" y="15" text-anchor="middle">Hành vi</text>
+  <text class="svg-sub" x="305" y="32" text-anchor="middle">ví dụ: POST /cart/items trả về 201</text>
+  <rect class="svg-box" x="194" y="68" width="130" height="52" rx="8"/>
+  <text x="259" y="83" text-anchor="middle">Lệnh xác minh</text>
+  <text class="svg-sub" x="259" y="100" text-anchor="middle">đúng lệnh cần chạy</text>
+  <rect class="svg-box" x="194" y="136" width="248" height="52" rx="8"/>
+  <text x="318" y="151" text-anchor="middle">Trạng thái</text>
+  <text class="svg-sub" x="318" y="168" text-anchor="middle">not_started / active / blocked / passing</text>
+  <rect class="svg-box" x="486" y="68" width="185" height="52" rx="8"/>
+  <text x="578" y="83" text-anchor="middle">Có đủ cả ba trường</text>
+  <text class="svg-sub" x="578" y="100" text-anchor="middle">hàng tính năng mới dùng được</text>
+</svg>
+  <figcaption>Máy trạng thái tính năng</figcaption>
+</figure>
 
-    Behavior --> Complete["Có đủ cả ba trường<br/>hàng tính năng mới dùng được"]
-    Check --> Complete
-    State --> Complete
-```
-
-```mermaid
-flowchart LR
-    List["feature_list.json / features.md"] --> Scheduler["Chọn mục not_started kế tiếp"]
-    Scheduler --> Agent["Agent làm việc trên đúng mục đó"]
-    Agent --> Verifier["Chạy lệnh xác minh của mục đó"]
-    Verifier -->|pass| Passing["Đánh dấu passing<br/>và đính kèm bằng chứng"]
-    Verifier -->|fail| Active["Giữ nguyên active"]
-    Verifier -->|vướng phụ thuộc| Blocked["Đánh dấu blocked"]
-    Passing --> Handoff["Cập nhật ghi chú bàn giao<br/>và tiến độ hiện tại"]
-    Active --> Agent
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 524 372" role="img" aria-label="Máy trạng thái tính năng">
+  <defs><marker id="fg12-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 235 18 L 279 18" marker-end="url(#fg12-a)"/>
+  <path class="svg-line" d="M 386 37 L 386 57 Q 386 65 378 65 L 124 65 Q 116 65 116 73 L 116 93" marker-end="url(#fg12-a)"/>
+  <path class="svg-line" d="M 233 112 L 277 112" marker-end="url(#fg12-a)"/>
+  <path class="svg-line" d="M 386 130 L 386 150 Q 386 158 378 158 L 84 158 Q 76 158 76 166 L 76 292" marker-end="url(#fg12-a)"/>
+  <path class="svg-line" d="M 386 130 L 386 150 Q 386 158 378 158 L 80 158 Q 72 158 72 166 L 72 186" marker-end="url(#fg12-a)"/>
+  <path class="svg-line" d="M 386 130 L 386 150 Q 386 158 378 158 L 77 158 Q 69 158 69 166 L 69 239" marker-end="url(#fg12-a)"/>
+  <path class="svg-line" d="M 152 318 L 166 318 Q 174 318 174 310 L 174 273 Q 174 265 182 265 L 196 265" marker-end="url(#fg12-a)"/>
+  <path class="svg-line svg-line--back" d="M 72 223 L 72 166 Q 72 158 80 158 L 108 158 Q 116 158 116 150 L 116 130" marker-end="url(#fg12-a)"/>
+  <rect class="svg-labelmask" x="215" y="148" width="33" height="19"/>
+  <text class="svg-edgelabel" x="231" y="160" text-anchor="middle">pass</text>
+  <rect class="svg-labelmask" x="213" y="166" width="33" height="19"/>
+  <text class="svg-edgelabel" x="230" y="176" text-anchor="middle">fail</text>
+  <rect class="svg-labelmask" x="178" y="132" width="91" height="19"/>
+  <text class="svg-edgelabel" x="224" y="142" text-anchor="middle">vướng phụ thuộc</text>
+  <rect class="svg-box" x="0" y="0" width="235" height="37" rx="8"/>
+  <text x="118" y="14" text-anchor="middle">feature_list.json / features.md</text>
+  <rect class="svg-box" x="279" y="0" width="215" height="37" rx="8"/>
+  <text x="386" y="14" text-anchor="middle">Chọn mục not_started kế tiếp</text>
+  <rect class="svg-box" x="0" y="93" width="233" height="37" rx="8"/>
+  <text x="116" y="108" text-anchor="middle">Agent làm việc trên đúng mục đó</text>
+  <rect class="svg-box" x="277" y="93" width="219" height="37" rx="8"/>
+  <text x="386" y="108" text-anchor="middle">Chạy lệnh xác minh của mục đó</text>
+  <rect class="svg-box" x="0" y="292" width="152" height="52" rx="8"/>
+  <text x="76" y="307" text-anchor="middle">Đánh dấu passing</text>
+  <text class="svg-sub" x="76" y="324" text-anchor="middle">và đính kèm bằng chứng</text>
+  <rect class="svg-box" x="0" y="186" width="145" height="37" rx="8"/>
+  <text x="72" y="200" text-anchor="middle">Giữ nguyên active</text>
+  <rect class="svg-box" x="0" y="239" width="138" height="37" rx="8"/>
+  <text x="69" y="254" text-anchor="middle">Đánh dấu blocked</text>
+  <rect class="svg-box" x="196" y="239" width="194" height="52" rx="8"/>
+  <text x="293" y="254" text-anchor="middle">Cập nhật ghi chú bàn giao</text>
+  <text class="svg-sub" x="293" y="271" text-anchor="middle">và tiến độ hiện tại</text>
+</svg>
+  <figcaption>Máy trạng thái tính năng</figcaption>
+</figure>
 
 #### Các khái niệm cốt lõi
 
@@ -1168,20 +1404,50 @@ Thông tin bị hao hụt ở mỗi bước. Từ đặc tả tác vụ sang tri
 
 #### Kiểm tra kết thúc ba lớp
 
-```mermaid
-flowchart LR
-    Claim["Agent nói: đã xong"] --> L1["Chạy trước<br/>lint / typecheck"]
-    L1 --> L2["Rồi chạy<br/>test và kiểm tra khởi động"]
-    L2 --> L3["Cuối cùng chạy<br/>toàn bộ luồng người dùng"]
-    L3 --> Done["Qua cả ba mới tính là xong"]
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 556 188" role="img" aria-label="Kiểm tra kết thúc ba lớp">
+  <defs><marker id="fg13-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 148 26 L 192 26" marker-end="url(#fg13-a)"/>
+  <path class="svg-line" d="M 311 26 L 355 26" marker-end="url(#fg13-a)"/>
+  <path class="svg-line" d="M 442 52 L 442 72 Q 442 80 434 80 L 90 80 Q 82 80 82 88 L 82 108" marker-end="url(#fg13-a)"/>
+  <path class="svg-line" d="M 163 134 L 207 134" marker-end="url(#fg13-a)"/>
+  <rect class="svg-box" x="0" y="8" width="148" height="37" rx="8"/>
+  <text x="74" y="22" text-anchor="middle">Agent nói: đã xong</text>
+  <rect class="svg-box" x="192" y="0" width="119" height="52" rx="8"/>
+  <text x="252" y="15" text-anchor="middle">Chạy trước</text>
+  <text class="svg-sub" x="252" y="32" text-anchor="middle">lint / typecheck</text>
+  <rect class="svg-box" x="355" y="0" width="173" height="52" rx="8"/>
+  <text x="442" y="15" text-anchor="middle">Rồi chạy</text>
+  <text class="svg-sub" x="442" y="32" text-anchor="middle">test và kiểm tra khởi động</text>
+  <rect class="svg-box" x="0" y="108" width="163" height="52" rx="8"/>
+  <text x="82" y="123" text-anchor="middle">Cuối cùng chạy</text>
+  <text class="svg-sub" x="82" y="140" text-anchor="middle">toàn bộ luồng người dùng</text>
+  <rect class="svg-box" x="207" y="116" width="198" height="37" rx="8"/>
+  <text x="306" y="130" text-anchor="middle">Qua cả ba mới tính là xong</text>
+</svg>
+  <figcaption>Kiểm tra kết thúc ba lớp</figcaption>
+</figure>
 
-```mermaid
-flowchart LR
-    A["Code đã viết<br/>unit test xanh"] --> B["Nhưng ứng dụng chưa thật sự khởi động<br/>luồng đầy đủ chưa từng chạy"]
-    B --> C["Lỗi cấu hình, DB, dịch vụ ngoài<br/>đều còn ẩn"]
-    C --> D["Nên agent tuyên bố thành công quá sớm"]
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 577 188" role="img" aria-label="Kiểm tra kết thúc ba lớp">
+  <defs><marker id="fg14-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 110 26 L 154 26" marker-end="url(#fg14-a)"/>
+  <path class="svg-line" d="M 290 52 L 290 72 Q 290 80 282 80 L 124 80 Q 116 80 116 88 L 116 108" marker-end="url(#fg14-a)"/>
+  <path class="svg-line" d="M 233 134 L 277 134" marker-end="url(#fg14-a)"/>
+  <rect class="svg-box" x="0" y="0" width="110" height="52" rx="8"/>
+  <text x="55" y="15" text-anchor="middle">Code đã viết</text>
+  <text class="svg-sub" x="55" y="32" text-anchor="middle">unit test xanh</text>
+  <rect class="svg-box" x="154" y="0" width="272" height="52" rx="8"/>
+  <text x="290" y="15" text-anchor="middle">Nhưng ứng dụng chưa thật sự khởi động</text>
+  <text class="svg-sub" x="290" y="32" text-anchor="middle">luồng đầy đủ chưa từng chạy</text>
+  <rect class="svg-box" x="0" y="108" width="233" height="52" rx="8"/>
+  <text x="116" y="123" text-anchor="middle">Lỗi cấu hình, DB, dịch vụ ngoài</text>
+  <text class="svg-sub" x="116" y="140" text-anchor="middle">đều còn ẩn</text>
+  <rect class="svg-box" x="277" y="116" width="272" height="37" rx="8"/>
+  <text x="413" y="130" text-anchor="middle">Nên agent tuyên bố thành công quá sớm</text>
+</svg>
+  <figcaption>Kiểm tra kết thúc ba lớp</figcaption>
+</figure>
 
 #### Các khái niệm cốt lõi
 
@@ -1324,29 +1590,59 @@ Triết lý thiết kế của unit test là cô lập: mock phụ thuộc, tậ
 
 #### Tháp kiểm thử và thăng cấp phản hồi review
 
-```mermaid
-flowchart TB
-    subgraph Unit["Unit test chỉ kiểm tra từng phần cô lập"]
-    U1["Renderer tests"]
-    U2["Preload tests"]
-    U3["Service tests"]
-    end
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 702 417" role="img" aria-label="Tháp kiểm thử và thăng cấp phản hồi review">
+  <defs><marker id="fg15-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="svg-cluster" x="0" y="0" width="399" height="185" rx="10"/>
+  <text class="svg-cluster-title" x="16" y="20">Unit test chỉ kiểm tra từng phần cô lập</text>
+  <rect class="svg-cluster" x="0" y="217" width="674" height="172" rx="10"/>
+  <text class="svg-cluster-title" x="16" y="237">E2E chạy xuyên hệ thống thật</text>
+  <path class="svg-line" d="M 154 266 L 198 266" marker-end="url(#fg15-a)"/>
+  <path class="svg-line" d="M 325 266 L 369 266" marker-end="url(#fg15-a)"/>
+  <path class="svg-line" d="M 475 266 L 519 266" marker-end="url(#fg15-a)"/>
+  <path class="svg-line" d="M 588 284 L 588 304 Q 588 312 580 312 L 92 312 Q 84 312 84 320 L 84 340" marker-end="url(#fg15-a)"/>
+  <rect class="svg-box" x="16" y="136" width="127" height="37" rx="8"/>
+  <text x="80" y="150" text-anchor="middle">Renderer tests</text>
+  <rect class="svg-box" x="16" y="30" width="120" height="37" rx="8"/>
+  <text x="76" y="44" text-anchor="middle">Preload tests</text>
+  <rect class="svg-box" x="16" y="83" width="120" height="37" rx="8"/>
+  <text x="76" y="98" text-anchor="middle">Service tests</text>
+  <rect class="svg-box" x="16" y="247" width="138" height="37" rx="8"/>
+  <text x="85" y="262" text-anchor="middle">Bấm nút renderer</text>
+  <rect class="svg-box" x="198" y="247" width="127" height="37" rx="8"/>
+  <text x="262" y="262" text-anchor="middle">Preload bridge</text>
+  <rect class="svg-box" x="369" y="247" width="106" height="37" rx="8"/>
+  <text x="422" y="262" text-anchor="middle">Lớp service</text>
+  <rect class="svg-box" x="519" y="247" width="139" height="37" rx="8"/>
+  <text x="588" y="262" text-anchor="middle">File System / OS</text>
+  <rect class="svg-box" x="16" y="340" width="136" height="37" rx="8"/>
+  <text x="84" y="354" text-anchor="middle">Tệp xuất thực tế</text>
+</svg>
+  <figcaption>Tháp kiểm thử và thăng cấp phản hồi review</figcaption>
+</figure>
 
-    subgraph E2E["E2E chạy xuyên hệ thống thật"]
-    R["Bấm nút renderer"] --> P["Preload bridge"]
-    P --> S["Lớp service"]
-    S --> F["File System / OS"]
-    F --> Result["Tệp xuất thực tế"]
-    end
-```
-
-```mermaid
-flowchart LR
-    Review["Phản hồi review:<br/>renderer không được import fs trực tiếp"] --> Rule["Thêm kiểm tra import fs trực tiếp"]
-    Rule --> Message["Trong thông báo lỗi,<br/>hướng dẫn agent chuyển truy cập tệp sang preload"]
-    Message --> Harness["Đưa kiểm tra này vào harness"]
-    Harness --> Stronger["Lần vi phạm sau sẽ fail ngay lập tức"]
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 584 281" role="img" aria-label="Tháp kiểm thử và thăng cấp phản hồi review">
+  <defs><marker id="fg16-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 248 26 L 292 26" marker-end="url(#fg16-a)"/>
+  <path class="svg-line" d="M 416 45 L 416 72 Q 416 80 408 80 L 156 80 Q 148 80 148 88 L 148 108" marker-end="url(#fg16-a)"/>
+  <path class="svg-line" d="M 297 134 L 341 134" marker-end="url(#fg16-a)"/>
+  <path class="svg-line" d="M 448 153 L 448 180 Q 448 188 440 188 L 140 188 Q 132 188 132 196 L 132 216" marker-end="url(#fg16-a)"/>
+  <rect class="svg-box" x="0" y="0" width="248" height="52" rx="8"/>
+  <text x="124" y="15" text-anchor="middle">Phản hồi review:</text>
+  <text class="svg-sub" x="124" y="32" text-anchor="middle">renderer không được import fs trực tiếp</text>
+  <rect class="svg-box" x="292" y="8" width="247" height="37" rx="8"/>
+  <text x="416" y="22" text-anchor="middle">Thêm kiểm tra import fs trực tiếp</text>
+  <rect class="svg-box" x="0" y="108" width="297" height="52" rx="8"/>
+  <text x="148" y="123" text-anchor="middle">Trong thông báo lỗi,</text>
+  <text class="svg-sub" x="148" y="140" text-anchor="middle">hướng dẫn agent chuyển truy cập tệp sang preload</text>
+  <rect class="svg-box" x="341" y="116" width="215" height="37" rx="8"/>
+  <text x="448" y="130" text-anchor="middle">Đưa kiểm tra này vào harness</text>
+  <rect class="svg-box" x="0" y="216" width="263" height="37" rx="8"/>
+  <text x="132" y="230" text-anchor="middle">Lần vi phạm sau sẽ fail ngay lập tức</text>
+</svg>
+  <figcaption>Tháp kiểm thử và thăng cấp phản hồi review</figcaption>
+</figure>
 
 Trong thực hành Codex, OpenAI nhấn mạnh: **thông báo lỗi viết cho agent phải kèm hướng dẫn sửa chữa.** Đừng chỉ viết `"Direct filesystem access in renderer"`, hãy viết `"Direct filesystem access in renderer. All file operations must go through the preload bridge. Move this call to preload/file-ops.ts and invoke it via window.api."` Như vậy quy tắc kiến trúc biến thành một vòng lặp tự sửa. Thông báo lỗi không chỉ nói "sai ở đâu", mà còn nói "sửa thế nào", giúp agent tự điều chỉnh.
 
@@ -1489,15 +1785,32 @@ Sự khác biệt đến từ việc hợp đồng và bằng chứng có tồn 
 
 Khả năng quan sát không chỉ là "thêm logging". Nó vận hành trên hai lớp, cả hai đều cần thiết.
 
-```mermaid
-flowchart LR
-    Contract["Ghi rõ tác vụ trước<br/>sửa gì / không động gì / tiêu chí đạt"] --> Generator["Generator"]
-    Generator --> Signals["Thu thập khi chạy<br/>log / trace / health check"]
-    Contract --> Review["Đối chiếu từng mục<br/>hành vi / test / ranh giới"]
-    Signals --> Review
-    Review --> Verdict["Chỉ ra mục fail<br/>và chỗ cần sửa"]
-    Verdict --> Generator
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 607 188" role="img" aria-label="Quan sát phân lớp">
+  <defs><marker id="fg17-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 226 26 L 270 26" marker-end="url(#fg17-a)"/>
+  <path class="svg-line" d="M 365 26 L 409 26" marker-end="url(#fg17-a)"/>
+  <path class="svg-line" d="M 113 52 L 113 72 Q 113 80 105 80 L 92 80 Q 84 80 84 88 L 84 108" marker-end="url(#fg17-a)"/>
+  <path class="svg-line" d="M 494 52 L 494 72 Q 494 80 486 80 L 50 80 Q 42 80 42 88 L 42 108" marker-end="url(#fg17-a)"/>
+  <path class="svg-line" d="M 168 134 L 212 134" marker-end="url(#fg17-a)"/>
+  <path class="svg-line svg-line--back" d="M 276 160 L 276 88 Q 276 80 284 80 L 310 80 Q 318 80 318 72 L 318 45" marker-end="url(#fg17-a)"/>
+  <rect class="svg-box" x="0" y="0" width="226" height="52" rx="8"/>
+  <text x="113" y="15" text-anchor="middle">Ghi rõ tác vụ trước</text>
+  <text class="svg-sub" x="113" y="32" text-anchor="middle">sửa gì / không động gì / tiêu chí đạt</text>
+  <rect class="svg-box" x="270" y="8" width="95" height="37" rx="8"/>
+  <text x="318" y="22" text-anchor="middle">Generator</text>
+  <rect class="svg-box" x="409" y="0" width="170" height="52" rx="8"/>
+  <text x="494" y="15" text-anchor="middle">Thu thập khi chạy</text>
+  <text class="svg-sub" x="494" y="32" text-anchor="middle">log / trace / health check</text>
+  <rect class="svg-box" x="0" y="108" width="168" height="52" rx="8"/>
+  <text x="84" y="123" text-anchor="middle">Đối chiếu từng mục</text>
+  <text class="svg-sub" x="84" y="140" text-anchor="middle">hành vi / test / ranh giới</text>
+  <rect class="svg-box" x="212" y="108" width="129" height="52" rx="8"/>
+  <text x="276" y="123" text-anchor="middle">Chỉ ra mục fail</text>
+  <text class="svg-sub" x="276" y="140" text-anchor="middle">và chỗ cần sửa</text>
+</svg>
+  <figcaption>Quan sát phân lớp</figcaption>
+</figure>
 
 **Quan sát runtime:** Tín hiệu cấp hệ thống, gồm log, trace, sự kiện tiến trình, health check. Trả lời câu hỏi "hệ thống đã làm gì".
 
@@ -1651,33 +1964,86 @@ Nợ kỹ thuật là khoản vay lãi cao. Trả dần dần từng phần nh�
 
 Trạng thái sạch không đơn giản là "code build được". Build không lỗi là yêu cầu cơ bản nhất, phiên sau không nên phải sửa build lỗi trước. Tất cả test cũng phải pass, kể cả những test đã có trước phiên, phiên chịu trách nhiệm không phá vỡ chức năng hiện có. Và chuyện này phải được xác minh trong CI, không chỉ "chạy ổn trên máy tôi".
 
-```mermaid
-flowchart LR
-    Work["Phần việc tính năng xong"] --> Build{"Build pass?"}
-    Build -->|có| Test{"Test pass?"}
-    Build -->|không| Fix["Sửa trước khi thoát"]
-    Test -->|có| Record["Cập nhật feature list + tiến độ"]
-    Test -->|không| Fix
-    Record --> Cleanup["Xóa artifact tạm / code debug"]
-    Cleanup --> Startup{"Đường khởi động chuẩn chạy được?"}
-    Startup -->|có| Clean["Bàn giao sạch"]
-    Startup -->|không| Fix
-    Fix --> Build
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 538 314" role="img" aria-label="Trạng thái sạch không chỉ là "code build được"">
+  <defs><marker id="fg18-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 189 24 L 233 24" marker-end="url(#fg18-a)"/>
+  <path class="svg-line" d="M 353 24 L 397 24" marker-end="url(#fg18-a)"/>
+  <path class="svg-line" d="M 293 47 L 293 67 Q 293 75 301 75 L 356 75 Q 364 75 364 83 L 364 249" marker-end="url(#fg18-a)"/>
+  <path class="svg-line" d="M 454 47 L 454 67 Q 454 75 446 75 L 124 75 Q 116 75 116 83 L 116 103" marker-end="url(#fg18-a)"/>
+  <path class="svg-line" d="M 454 47 L 454 67 Q 454 75 446 75 L 333 75 Q 325 75 325 83 L 325 249" marker-end="url(#fg18-a)"/>
+  <path class="svg-line" d="M 231 122 L 275 122" marker-end="url(#fg18-a)"/>
+  <path class="svg-line" d="M 385 140 L 385 160 Q 385 168 377 168 L 128 168 Q 120 168 120 176 L 120 218" marker-end="url(#fg18-a)"/>
+  <path class="svg-line" d="M 240 242 L 255 242 Q 263 242 263 234 L 263 222 Q 263 214 271 214 L 286 214" marker-end="url(#fg18-a)"/>
+  <path class="svg-line" d="M 240 242 L 255 242 Q 263 242 263 250 L 263 260 Q 263 268 271 268 L 286 268" marker-end="url(#fg18-a)"/>
+  <path class="svg-line svg-line--back" d="M 364 286 L 364 83 Q 364 75 356 75 L 301 75 Q 293 75 293 67 L 293 47" marker-end="url(#fg18-a)"/>
+  <rect class="svg-labelmask" x="364" y="14" width="21" height="19"/>
+  <text class="svg-edgelabel" x="375" y="25" text-anchor="middle">có</text>
+  <rect class="svg-labelmask" x="345" y="152" width="38" height="19"/>
+  <text class="svg-edgelabel" x="364" y="164" text-anchor="middle">không</text>
+  <rect class="svg-labelmask" x="274" y="66" width="21" height="19"/>
+  <text class="svg-edgelabel" x="284" y="76" text-anchor="middle">có</text>
+  <rect class="svg-labelmask" x="306" y="152" width="38" height="19"/>
+  <text class="svg-edgelabel" x="325" y="164" text-anchor="middle">không</text>
+  <rect class="svg-labelmask" x="252" y="218" width="21" height="19"/>
+  <text class="svg-edgelabel" x="263" y="230" text-anchor="middle">có</text>
+  <rect class="svg-labelmask" x="248" y="245" width="38" height="19"/>
+  <text class="svg-edgelabel" x="267" y="256" text-anchor="middle">không</text>
+  <rect class="svg-box" x="0" y="5" width="189" height="37" rx="8"/>
+  <text x="94" y="20" text-anchor="middle">Phần việc tính năng xong</text>
+  <polygon class="svg-box--accent" points="293,0 353,24 293,47 233,24"/>
+  <text x="293" y="20" text-anchor="middle" style="font-size:11.5px">Build pass?</text>
+  <polygon class="svg-box--accent" points="454,0 510,24 454,47 397,24"/>
+  <text x="454" y="20" text-anchor="middle" style="font-size:11.5px">Test pass?</text>
+  <rect class="svg-box" x="286" y="249" width="157" height="37" rx="8"/>
+  <text x="364" y="264" text-anchor="middle">Sửa trước khi thoát</text>
+  <rect class="svg-box" x="0" y="103" width="231" height="37" rx="8"/>
+  <text x="116" y="118" text-anchor="middle">Cập nhật feature list + tiến độ</text>
+  <rect class="svg-box" x="275" y="103" width="220" height="37" rx="8"/>
+  <text x="385" y="118" text-anchor="middle">Xóa artifact tạm / code debug</text>
+  <polygon class="svg-box--accent" points="120,218 240,242 120,265 0,242"/>
+  <text x="120" y="238" text-anchor="middle" style="font-size:11.5px">Đường khởi động chuẩn chạy được?</text>
+  <rect class="svg-box" x="286" y="196" width="117" height="37" rx="8"/>
+  <text x="344" y="210" text-anchor="middle">Bàn giao sạch</text>
+</svg>
+  <figcaption>Trạng thái sạch không chỉ là "code build được"</figcaption>
+</figure>
 
 Nhưng thế vẫn chưa đủ. Tiến độ hiện tại phải được ghi vào artifact máy đọc được: các subtask đã hoàn thành kèm tiêu chí pass, các subtask đang làm dở kèm trạng thái hiện tại, các subtask chưa bắt đầu. Ghi tiến độ và kết quả xác minh vào các tệp được quản lý phiên bản để phiên sau có thể kiểm tra trạng thái. Artifact tạm (debug log, tệp tạm, code bị comment out, marker TODO) cũng phải được dọn, vì chúng tăng tải nhận thức cho phiên sau. Đường khởi động chuẩn phải còn chạy được. Phiên sau có thể bắt đầu làm việc mà không cần can thiệp thủ công không? Khởi tạo môi trường, tải codebase, thu thập ngữ cảnh, chọn tác vụ, không đường nào được hỏng cả.
 
-```mermaid
-flowchart LR
-    Dirty["Phiên kết thúc với<br/>test đỏ / tệp tạm / không cập nhật tiến độ"] --> Diagnose["Phiên sau đầu tiên phải<br/>dò xem chuyện gì đã xảy ra"]
-    Diagnose --> Fragile["Rồi tiếp tục sửa<br/>trên một repo đã lộn xộn"]
-    Fragile --> More["Thêm tệp debug, thêm check hỏng,<br/>thêm tiến độ mù mờ"]
-    More --> Dirty
-
-    Clean["Phiên kết thúc với<br/>test xanh / tiến độ cập nhật / tệp tạm đã xóa"] --> Fast["Phiên sau mở repo<br/>là code tiếp được luôn"]
-    Fast --> Stable["Không phải dập lửa trước"]
-    Stable --> Clean
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 523 309" role="img" aria-label="Trạng thái sạch không chỉ là "code build được"">
+  <defs><marker id="fg19-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 254 26 L 313 26" marker-end="url(#fg19-a)"/>
+  <path class="svg-line" d="M 404 52 L 404 140 Q 404 148 396 148 L 88 148 Q 80 148 80 156 L 80 176" marker-end="url(#fg19-a)"/>
+  <path class="svg-line" d="M 161 202 L 175 202 Q 183 202 183 210 L 183 220 Q 183 228 191 228 L 233 228" marker-end="url(#fg19-a)"/>
+  <path class="svg-line svg-line--back" d="M 352 254 L 352 156 Q 352 148 344 148 L 135 148 Q 127 148 127 140 L 127 52" marker-end="url(#fg19-a)"/>
+  <path class="svg-line" d="M 269 94 L 313 94" marker-end="url(#fg19-a)"/>
+  <path class="svg-line" d="M 389 120 L 389 140 Q 389 148 381 148 L 102 148 Q 94 148 94 156 L 94 244" marker-end="url(#fg19-a)"/>
+  <path class="svg-line svg-line--back" d="M 94 281 L 94 156 Q 94 148 102 148 L 126 148 Q 134 148 134 140 L 134 120" marker-end="url(#fg19-a)"/>
+  <rect class="svg-box" x="0" y="0" width="254" height="52" rx="8"/>
+  <text x="127" y="15" text-anchor="middle">Phiên kết thúc với</text>
+  <text class="svg-sub" x="127" y="32" text-anchor="middle">test đỏ / tệp tạm / không cập nhật tiến độ</text>
+  <rect class="svg-box" x="313" y="0" width="182" height="52" rx="8"/>
+  <text x="404" y="15" text-anchor="middle">Phiên sau đầu tiên phải</text>
+  <text class="svg-sub" x="404" y="32" text-anchor="middle">dò xem chuyện gì đã xảy ra</text>
+  <rect class="svg-box" x="0" y="176" width="161" height="52" rx="8"/>
+  <text x="80" y="191" text-anchor="middle">Rồi tiếp tục sửa</text>
+  <text class="svg-sub" x="80" y="208" text-anchor="middle">trên một repo đã lộn xộn</text>
+  <rect class="svg-box" x="233" y="202" width="239" height="52" rx="8"/>
+  <text x="352" y="217" text-anchor="middle">Thêm tệp debug, thêm check hỏng,</text>
+  <text class="svg-sub" x="352" y="234" text-anchor="middle">thêm tiến độ mù mờ</text>
+  <rect class="svg-box" x="0" y="68" width="269" height="52" rx="8"/>
+  <text x="134" y="83" text-anchor="middle">Phiên kết thúc với</text>
+  <text class="svg-sub" x="134" y="100" text-anchor="middle">test xanh / tiến độ cập nhật / tệp tạm đã xóa</text>
+  <rect class="svg-box" x="313" y="68" width="152" height="52" rx="8"/>
+  <text x="389" y="83" text-anchor="middle">Phiên sau mở repo</text>
+  <text class="svg-sub" x="389" y="100" text-anchor="middle">là code tiếp được luôn</text>
+  <rect class="svg-box" x="0" y="244" width="189" height="37" rx="8"/>
+  <text x="94" y="258" text-anchor="middle">Không phải dập lửa trước</text>
+</svg>
+  <figcaption>Trạng thái sạch không chỉ là "code build được"</figcaption>
+</figure>
 
 #### Các khái niệm cốt lõi
 
@@ -1929,31 +2295,81 @@ Hãy đối chiếu hai kịch bản cụ thể.
 
 **Kịch bản A: Bạn ở bên trong vòng lặp (Bài 1–12).**
 
-```mermaid
-flowchart TD
-    You["Bạn"] -->|"Gõ chỉ dẫn thủ công"| Agent["AI Agent"]
-    Agent -->|"Đưa ra kết quả"| Result["Code / test / tài liệu"]
-    Result -->|"Bạn kiểm tra"| You
-    You -->|"Không hài lòng, sửa chỉ dẫn"| Agent
-    You -->|"Hài lòng, chuyển nhiệm vụ tiếp theo"| You
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -38 590 149" role="img" aria-label="Bên Trong Vòng lặp vs. Bên Ngoài Vòng lặp">
+  <defs><marker id="fg20-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 53 18 L 213 18" marker-end="url(#fg20-a)"/>
+  <path class="svg-line" d="M 301 18 L 393 18" marker-end="url(#fg20-a)"/>
+  <path class="svg-line svg-line--back" d="M 478 37 L 478 49 Q 478 57 470 57 L 34 57 Q 26 57 26 49 L 26 37" marker-end="url(#fg20-a)"/>
+  <path class="svg-line" d="M 53 32 L 125 32 Q 133 32 133 24 L 133 17 Q 133 9 141 9 L 213 9" marker-end="url(#fg20-a)"/>
+  <path class="svg-line svg-line--back" d="M 53 10 L 71 10 Q 79 10 79 18 L 79 53 Q 79 61 71 61 L 46 61 Q 38 61 38 53 L 38 37" marker-end="url(#fg20-a)"/>
+  <rect class="svg-labelmask" x="78" y="9" width="110" height="19"/>
+  <text class="svg-edgelabel" x="133" y="20" text-anchor="middle">Gõ chỉ dẫn thủ công</text>
+  <rect class="svg-labelmask" x="301" y="26" width="84" height="19"/>
+  <text class="svg-edgelabel" x="343" y="37" text-anchor="middle">Đưa ra kết quả</text>
+  <rect class="svg-labelmask" x="215" y="48" width="75" height="19"/>
+  <text class="svg-edgelabel" x="252" y="58" text-anchor="middle">Bạn kiểm tra</text>
+  <rect class="svg-labelmask" x="94" y="-24" width="111" height="32"/>
+  <text class="svg-edgelabel" x="150" y="-13" text-anchor="middle">Không hài lòng, sửa</text>
+  <text class="svg-edgelabel" x="150" y="0" text-anchor="middle">chỉ dẫn</text>
+  <rect class="svg-labelmask" x="34" y="65" width="126" height="32"/>
+  <text class="svg-edgelabel" x="38" y="76" text-anchor="start">Hài lòng, chuyển nhiệm</text>
+  <text class="svg-edgelabel" x="38" y="89" text-anchor="start">vụ tiếp theo</text>
+  <rect class="svg-box" x="0" y="0" width="53" height="37" rx="8"/>
+  <text x="26" y="14" text-anchor="middle">Bạn</text>
+  <rect class="svg-box" x="213" y="0" width="88" height="37" rx="8"/>
+  <text x="257" y="14" text-anchor="middle">AI Agent</text>
+  <rect class="svg-box" x="393" y="0" width="169" height="37" rx="8"/>
+  <text x="478" y="14" text-anchor="middle">Code / test / tài liệu</text>
+</svg>
+  <figcaption>Bên Trong Vòng lặp vs. Bên Ngoài Vòng lặp</figcaption>
+</figure>
 
 Bạn có một bộ harness hoàn chỉnh: `AGENTS.md` nói với agent các quy tắc dự án, `feature_list.json` giới hạn phạm vi, `init.sh` đảm bảo môi trường nhất quán, `claude-progress.md` ghi lại tiến độ. **Nhưng mỗi bước vẫn đòi hỏi bạn khởi tạo thủ công.** Hoàn thành một tính năng, đọc file tiến độ, suy nghĩ về tiếp theo là gì, gõ chỉ dẫn. Bạn là động cơ của toàn bộ quy trình làm việc.
 
 **Kịch bản B: Bạn ở bên ngoài vòng lặp (Loop Engineering).**
 
-```mermaid
-flowchart TD
-    subgraph Loop["Hệ thống vòng lặp bạn đã thiết kế"]
-        Trigger["Tự động kích hoạt<br/>Lịch / Sự kiện / Nhiệm vụ trước hoàn thành"] --> Discover["Khám phá công việc<br/>Đọc file tiến độ / trình theo dõi issue"]
-        Discover --> Dispatch["Phân công<br/>Tạo sub-agent"]
-        Dispatch --> Verify["Xác minh<br/>Test / lint / Agent đánh giá độc lập"]
-        Verify --> Persist["Lưu trạng thái<br/>Cập nhật tiến độ / Commit / Mở PR"]
-        Persist -->|"Còn việc"| Discover
-        Persist -->|"Xong hoặc bị chặn"| Inbox["Đẩy vào hộp thư review của bạn"]
-    end
-    Inbox -->|"Bạn chỉ cần đưa ra quyết định"| You["Bạn"]
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 690 424" role="img" aria-label="Bên Trong Vòng lặp vs. Bên Ngoài Vòng lặp">
+  <defs><marker id="fg21-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="svg-cluster" x="0" y="0" width="662" height="295" rx="10"/>
+  <text class="svg-cluster-title" x="16" y="20">Hệ thống vòng lặp bạn đã thiết kế</text>
+  <path class="svg-line" d="M 276 56 L 320 56" marker-end="url(#fg21-a)"/>
+  <path class="svg-line" d="M 442 82 L 442 388 Q 442 396 434 396 L 76 396 Q 68 396 68 388 L 68 138" marker-end="url(#fg21-a)"/>
+  <path class="svg-line" d="M 121 164 L 165 164" marker-end="url(#fg21-a)"/>
+  <path class="svg-line" d="M 390 164 L 434 164" marker-end="url(#fg21-a)"/>
+  <path class="svg-line svg-line--back" d="M 540 190 L 540 388 Q 540 396 532 396 L 450 396 Q 442 396 442 388 L 442 82" marker-end="url(#fg21-a)"/>
+  <path class="svg-line" d="M 540 190 L 540 210 Q 540 218 532 218 L 137 218 Q 129 218 129 226 L 129 246" marker-end="url(#fg21-a)"/>
+  <path class="svg-line" d="M 129 283 L 129 300 Q 129 308 121 308 L 34 308 Q 26 308 26 316 L 26 333" marker-end="url(#fg21-a)"/>
+  <rect class="svg-labelmask" x="414" y="230" width="54" height="19"/>
+  <text class="svg-edgelabel" x="442" y="240" text-anchor="middle">Còn việc</text>
+  <rect class="svg-labelmask" x="284" y="208" width="101" height="19"/>
+  <text class="svg-edgelabel" x="334" y="220" text-anchor="middle">Xong hoặc bị chặn</text>
+  <rect class="svg-labelmask" x="25" y="292" width="105" height="32"/>
+  <text class="svg-edgelabel" x="78" y="303" text-anchor="middle">Bạn chỉ cần đưa ra</text>
+  <text class="svg-edgelabel" x="78" y="316" text-anchor="middle">quyết định</text>
+  <rect class="svg-box" x="16" y="30" width="260" height="52" rx="8"/>
+  <text x="146" y="45" text-anchor="middle">Tự động kích hoạt</text>
+  <text class="svg-sub" x="146" y="62" text-anchor="middle">Lịch / Sự kiện / Nhiệm vụ trước hoàn thành</text>
+  <rect class="svg-box" x="320" y="30" width="243" height="52" rx="8"/>
+  <text x="442" y="45" text-anchor="middle">Khám phá công việc</text>
+  <text class="svg-sub" x="442" y="62" text-anchor="middle">Đọc file tiến độ / trình theo dõi issue</text>
+  <rect class="svg-box" x="16" y="138" width="105" height="52" rx="8"/>
+  <text x="68" y="153" text-anchor="middle">Phân công</text>
+  <text class="svg-sub" x="68" y="170" text-anchor="middle">Tạo sub-agent</text>
+  <rect class="svg-box" x="165" y="138" width="225" height="52" rx="8"/>
+  <text x="278" y="153" text-anchor="middle">Xác minh</text>
+  <text class="svg-sub" x="278" y="170" text-anchor="middle">Test / lint / Agent đánh giá độc lập</text>
+  <rect class="svg-box" x="434" y="138" width="212" height="52" rx="8"/>
+  <text x="540" y="153" text-anchor="middle">Lưu trạng thái</text>
+  <text class="svg-sub" x="540" y="170" text-anchor="middle">Cập nhật tiến độ / Commit / Mở PR</text>
+  <rect class="svg-box" x="16" y="246" width="226" height="37" rx="8"/>
+  <text x="129" y="260" text-anchor="middle">Đẩy vào hộp thư review của bạn</text>
+  <rect class="svg-box" x="0" y="333" width="53" height="37" rx="8"/>
+  <text x="26" y="348" text-anchor="middle">Bạn</text>
+</svg>
+  <figcaption>Bên Trong Vòng lặp vs. Bên Ngoài Vòng lặp</figcaption>
+</figure>
 
 Bạn không còn gõ chỉ dẫn nữa. Hệ thống bạn đã thiết kế khám phá công việc, phân công nó, xác minh kết quả, ghi lại trạng thái, và quyết định bước tiếp theo. Công việc của bạn thu hẹp còn ba điều: **định nghĩa mục tiêu và điều kiện dừng trước khi nó bắt đầu, review kết quả sau khi nó hoàn thành, và điều chỉnh các quy tắc khi hệ thống đi lạc hướng.** Đòn bẩy dịch chuyển từ "viết prompt đúng" sang "thiết kế vòng lặp đúng."
 
@@ -1974,15 +2390,36 @@ Osmani phân rã một vòng lặp thành năm khối xây dựng cốt lõi, c�
 
 Sơ đồ dưới đây vẽ tất cả sáu thành một vòng để bạn có thể thấy toàn bộ bức tranh trong nháy mắt. Nhưng hãy nhớ: Trạng thái bên ngoài không chỉ là một điểm dừng khác trên vòng lặp — nó là nền tảng mà toàn bộ vòng lặp dựa vào.
 
-```mermaid
-flowchart LR
-    A["Automations<br/>Trình kích hoạt theo lịch"] --> W["Worktrees<br/>Cô lập song song"]
-    W --> S["Skills<br/>Kiến thức dự án được mã hóa"]
-    S --> C["Connectors<br/>Truy cập công cụ bên ngoài"]
-    C --> SA["Sub-agents<br/>Phân chia Maker / Checker"]
-    SA --> ES["Trạng thái bên ngoài<br/>Bộ nhớ xuyên vòng lặp"]
-    ES --> A
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 626 188" role="img" aria-label="Sáu Nguyên thủy của Một Vòng lặp">
+  <defs><marker id="fg22-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 171 26 L 215 26" marker-end="url(#fg22-a)"/>
+  <path class="svg-line" d="M 335 26 L 379 26" marker-end="url(#fg22-a)"/>
+  <path class="svg-line" d="M 468 52 L 468 72 Q 468 80 460 80 L 95 80 Q 87 80 87 88 L 87 108" marker-end="url(#fg22-a)"/>
+  <path class="svg-line" d="M 174 134 L 218 134" marker-end="url(#fg22-a)"/>
+  <path class="svg-line" d="M 390 134 L 434 134" marker-end="url(#fg22-a)"/>
+  <path class="svg-line svg-line--back" d="M 516 160 L 516 88 Q 516 80 508 80 L 94 80 Q 86 80 86 72 L 86 52" marker-end="url(#fg22-a)"/>
+  <rect class="svg-box" x="0" y="0" width="171" height="52" rx="8"/>
+  <text x="86" y="15" text-anchor="middle">Automations</text>
+  <text class="svg-sub" x="86" y="32" text-anchor="middle">Trình kích hoạt theo lịch</text>
+  <rect class="svg-box" x="215" y="0" width="120" height="52" rx="8"/>
+  <text x="275" y="15" text-anchor="middle">Worktrees</text>
+  <text class="svg-sub" x="275" y="32" text-anchor="middle">Cô lập song song</text>
+  <rect class="svg-box" x="379" y="0" width="178" height="52" rx="8"/>
+  <text x="468" y="15" text-anchor="middle">Skills</text>
+  <text class="svg-sub" x="468" y="32" text-anchor="middle">Kiến thức dự án được mã hóa</text>
+  <rect class="svg-box" x="0" y="108" width="174" height="52" rx="8"/>
+  <text x="87" y="123" text-anchor="middle">Connectors</text>
+  <text class="svg-sub" x="87" y="140" text-anchor="middle">Truy cập công cụ bên ngoài</text>
+  <rect class="svg-box" x="218" y="108" width="172" height="52" rx="8"/>
+  <text x="304" y="123" text-anchor="middle">Sub-agents</text>
+  <text class="svg-sub" x="304" y="140" text-anchor="middle">Phân chia Maker / Checker</text>
+  <rect class="svg-box" x="434" y="108" width="164" height="52" rx="8"/>
+  <text x="516" y="123" text-anchor="middle">Trạng thái bên ngoài</text>
+  <text class="svg-sub" x="516" y="140" text-anchor="middle">Bộ nhớ xuyên vòng lặp</text>
+</svg>
+  <figcaption>Sáu Nguyên thủy của Một Vòng lặp</figcaption>
+</figure>
 
 ##### 1. Automations — Nhịp Tim
 
@@ -2049,13 +2486,31 @@ Lựa chọn thiết kế có giá trị cấu trúc nhất trong một vòng l�
 
 Sự phân chia ba vai trò kinh điển:
 
-```mermaid
-flowchart LR
-    Explorer["Agent Khám phá<br/>Đọc codebase, xác định vấn đề"] --> Implementer["Agent Triển khai<br/>Viết sửa lỗi, viết test"]
-    Implementer --> Verifier["Agent Xác minh<br/>Review độc lập, chạy xác minh"]
-    Verifier -->|"Thất bại"| Implementer
-    Verifier -->|"Đạt"| Output["Kết quả"]
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 655 173" role="img" aria-label="Sáu Nguyên thủy của Một Vòng lặp">
+  <defs><marker id="fg23-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 191 26 L 235 26" marker-end="url(#fg23-a)"/>
+  <path class="svg-line" d="M 392 26 L 436 26" marker-end="url(#fg23-a)"/>
+  <path class="svg-line svg-line--back" d="M 532 52 L 532 64 Q 532 72 524 72 L 322 72 Q 314 72 314 64 L 314 52" marker-end="url(#fg23-a)"/>
+  <path class="svg-line" d="M 532 52 L 532 72 Q 532 80 524 80 L 47 80 Q 39 80 39 88 L 39 108" marker-end="url(#fg23-a)"/>
+  <rect class="svg-labelmask" x="395" y="62" width="54" height="19"/>
+  <text class="svg-edgelabel" x="422" y="74" text-anchor="middle">Thất bại</text>
+  <rect class="svg-labelmask" x="271" y="70" width="28" height="19"/>
+  <text class="svg-edgelabel" x="285" y="82" text-anchor="middle">Đạt</text>
+  <rect class="svg-box" x="0" y="0" width="191" height="52" rx="8"/>
+  <text x="96" y="15" text-anchor="middle">Agent Khám phá</text>
+  <text class="svg-sub" x="96" y="32" text-anchor="middle">Đọc codebase, xác định vấn đề</text>
+  <rect class="svg-box" x="235" y="0" width="157" height="52" rx="8"/>
+  <text x="314" y="15" text-anchor="middle">Agent Triển khai</text>
+  <text class="svg-sub" x="314" y="32" text-anchor="middle">Viết sửa lỗi, viết test</text>
+  <rect class="svg-box" x="436" y="0" width="191" height="52" rx="8"/>
+  <text x="532" y="15" text-anchor="middle">Agent Xác minh</text>
+  <text class="svg-sub" x="532" y="32" text-anchor="middle">Review độc lập, chạy xác minh</text>
+  <rect class="svg-box" x="0" y="108" width="78" height="37" rx="8"/>
+  <text x="39" y="122" text-anchor="middle">Kết quả</text>
+</svg>
+  <figcaption>Sáu Nguyên thủy của Một Vòng lặp</figcaption>
+</figure>
 
 `/goal` của Claude Code chạy cái này dưới lớp — một phiên độc lập, mới mẻ phán đoán xem vòng lặp có nên dừng không, không phải phiên đã làm việc. Điều này được gọi là **phân tách generator/evaluator**, và nó là đảm bảo độ tin cậy quan trọng nhất trong thiết kế vòng lặp.
 
@@ -2071,20 +2526,64 @@ Sáu nguyên thủy này là bộ công cụ thiết kế vòng lặp của bạ
 
 Nối tất cả sáu lại với nhau và đây là một vòng lặp phân loại buổi sáng thực tế trông như thế nào:
 
-```mermaid
-flowchart TD
-    Trigger["Mỗi buổi sáng lúc 9:00<br/>Automation kích hoạt"] --> Read["Đọc trạng thái bên ngoài<br/>claude-progress.md của hôm qua<br/>Các issue GitHub đang mở"]
-    Read --> Triage["Kỹ năng Triage kích hoạt<br/>Phân loại và ưu tiên các phát hiện"]
-    Triage --> Fork["Với mỗi mục có thể hành động<br/>Tạo một Worktree cô lập"]
-    Fork --> Implement["Sub-agent Triển khai<br/>Viết sửa lỗi + test"]
-    Implement --> Verify["Sub-agent Xác minh<br/>Độc lập chạy test + lint + review"]
-    Verify -->|"Thất bại"| Retry["Hàng đợi thử lại<br/>Thử cách tiếp cận khác"]
-    Retry --> Implement
-    Verify -->|"Đạt"| PR["Connector: Mở PR<br/>Liên kết issue, cập nhật file tiến độ"]
-    PR --> Memory["Ghi vào Trạng thái Bên ngoài<br/>Cập nhật claude-progress.md<br/>Ghi lại kết quả vòng này"]
-    Memory -->|"Còn việc"| Fork
-    Memory -->|"Tất cả xong hoặc bị chặn"| Inbox["Kết quả đến hộp thư Triage<br/>Chờ bạn review"]
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 708 486" role="img" aria-label="Một Vòng lặp Hoàn chỉnh, Được Giải phẫu">
+  <defs><marker id="fg24-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 177 33 L 221 33" marker-end="url(#fg24-a)"/>
+  <path class="svg-line" d="M 419 33 L 463 33" marker-end="url(#fg24-a)"/>
+  <path class="svg-line" d="M 572 59 L 572 86 Q 572 94 564 94 L 114 94 Q 106 94 106 102 L 106 122" marker-end="url(#fg24-a)"/>
+  <path class="svg-line" d="M 212 148 L 256 148" marker-end="url(#fg24-a)"/>
+  <path class="svg-line" d="M 422 148 L 466 148" marker-end="url(#fg24-a)"/>
+  <path class="svg-line" d="M 570 174 L 570 194 Q 570 202 562 202 L 84 202 Q 76 202 76 210 L 76 298" marker-end="url(#fg24-a)"/>
+  <path class="svg-line svg-line--back" d="M 76 350 L 76 210 Q 76 202 84 202 L 331 202 Q 339 202 339 194 L 339 174" marker-end="url(#fg24-a)"/>
+  <path class="svg-line" d="M 570 174 L 570 194 Q 570 202 562 202 L 125 202 Q 117 202 117 210 L 117 230" marker-end="url(#fg24-a)"/>
+  <path class="svg-line" d="M 234 256 L 248 256 Q 256 256 256 264 L 256 282 Q 256 290 264 290 L 278 290" marker-end="url(#fg24-a)"/>
+  <path class="svg-line svg-line--back" d="M 387 323 L 387 210 Q 387 202 379 202 L 114 202 Q 106 202 106 194 L 106 174" marker-end="url(#fg24-a)"/>
+  <path class="svg-line" d="M 387 323 L 387 370 Q 387 378 379 378 L 109 378 Q 101 378 101 386 L 101 406" marker-end="url(#fg24-a)"/>
+  <rect class="svg-labelmask" x="296" y="192" width="54" height="19"/>
+  <text class="svg-edgelabel" x="323" y="204" text-anchor="middle">Thất bại</text>
+  <rect class="svg-labelmask" x="329" y="210" width="28" height="19"/>
+  <text class="svg-edgelabel" x="344" y="220" text-anchor="middle">Đạt</text>
+  <rect class="svg-labelmask" x="194" y="176" width="54" height="19"/>
+  <text class="svg-edgelabel" x="221" y="186" text-anchor="middle">Còn việc</text>
+  <rect class="svg-labelmask" x="189" y="362" width="110" height="32"/>
+  <text class="svg-edgelabel" x="244" y="373" text-anchor="middle">Tất cả xong hoặc bị</text>
+  <text class="svg-edgelabel" x="244" y="386" text-anchor="middle">chặn</text>
+  <rect class="svg-box" x="0" y="7" width="177" height="52" rx="8"/>
+  <text x="88" y="22" text-anchor="middle">Mỗi buổi sáng lúc 9:00</text>
+  <text class="svg-sub" x="88" y="39" text-anchor="middle">Automation kích hoạt</text>
+  <rect class="svg-box" x="221" y="0" width="198" height="66" rx="8"/>
+  <text x="320" y="14" text-anchor="middle">Đọc trạng thái bên ngoài</text>
+  <text class="svg-sub" x="320" y="32" text-anchor="middle">claude-progress.md của hôm qua</text>
+  <text class="svg-sub" x="320" y="46" text-anchor="middle">Các issue GitHub đang mở</text>
+  <rect class="svg-box" x="463" y="7" width="217" height="52" rx="8"/>
+  <text x="572" y="22" text-anchor="middle">Kỹ năng Triage kích hoạt</text>
+  <text class="svg-sub" x="572" y="39" text-anchor="middle">Phân loại và ưu tiên các phát hiện</text>
+  <rect class="svg-box" x="0" y="122" width="212" height="52" rx="8"/>
+  <text x="106" y="137" text-anchor="middle">Với mỗi mục có thể hành động</text>
+  <text class="svg-sub" x="106" y="154" text-anchor="middle">Tạo một Worktree cô lập</text>
+  <rect class="svg-box" x="256" y="122" width="166" height="52" rx="8"/>
+  <text x="339" y="137" text-anchor="middle">Sub-agent Triển khai</text>
+  <text class="svg-sub" x="339" y="154" text-anchor="middle">Viết sửa lỗi + test</text>
+  <rect class="svg-box" x="466" y="122" width="208" height="52" rx="8"/>
+  <text x="570" y="137" text-anchor="middle">Sub-agent Xác minh</text>
+  <text class="svg-sub" x="570" y="154" text-anchor="middle">Độc lập chạy test + lint + review</text>
+  <rect class="svg-box" x="0" y="298" width="153" height="52" rx="8"/>
+  <text x="76" y="313" text-anchor="middle">Hàng đợi thử lại</text>
+  <text class="svg-sub" x="76" y="330" text-anchor="middle">Thử cách tiếp cận khác</text>
+  <rect class="svg-box" x="0" y="230" width="234" height="52" rx="8"/>
+  <text x="117" y="245" text-anchor="middle">Connector: Mở PR</text>
+  <text class="svg-sub" x="117" y="262" text-anchor="middle">Liên kết issue, cập nhật file tiến độ</text>
+  <rect class="svg-box" x="278" y="257" width="218" height="66" rx="8"/>
+  <text x="387" y="272" text-anchor="middle">Ghi vào Trạng thái Bên ngoài</text>
+  <text class="svg-sub" x="387" y="288" text-anchor="middle">Cập nhật claude-progress.md</text>
+  <text class="svg-sub" x="387" y="303" text-anchor="middle">Ghi lại kết quả vòng này</text>
+  <rect class="svg-box" x="0" y="406" width="202" height="52" rx="8"/>
+  <text x="101" y="421" text-anchor="middle">Kết quả đến hộp thư Triage</text>
+  <text class="svg-sub" x="101" y="438" text-anchor="middle">Chờ bạn review</text>
+</svg>
+  <figcaption>Một Vòng lặp Hoàn chỉnh, Được Giải phẫu</figcaption>
+</figure>
 
 Đây không còn là một lần chạy agent đơn lẻ nữa. Đó là một hệ thống vận hành liên tục thức dậy mỗi buổi sáng, tự quét dọn sàn nhà, và đặt những thứ cần sự chú ý của bạn ra trước mặt bạn. Vai trò của bạn trở thành: **review nội dung hộp thư, đưa ra quyết định, và khi bạn phát hiện một mẫu hệ thống không thể xử lý, tinh chỉnh các kỹ năng và quy tắc.**
 
@@ -2150,19 +2649,58 @@ Phần còn lại tùy thuộc vào agent đọc tài liệu và tự đưa ra q
 
 Trái tim của autoresearch là một **bàn đạp** — nó chỉ di chuyển về phía trước, không bao giờ lùi lại. Mỗi lần lặp lại nghiêm ngặt theo chín bước:
 
-```mermaid
-flowchart TD
-    1["1. Đọc hướng<br/>Tải program.md"] --> 2["2. Khảo sát trạng thái hiện tại<br/>Đọc train.py + kết quả quá khứ"]
-    2 --> 3["3. Đề xuất giả thuyết<br/>Nghĩ về một thay đổi để thử"]
-    3 --> 4["4. Sửa code<br/>Chỉnh sửa train.py"]
-    4 --> 5["5. Chụp nhanh<br/>git commit"]
-    5 --> 6["6. Chạy huấn luyện<br/>5 phút thời gian thực cố định"]
-    6 --> 7{"7. Đánh giá<br/>val_bpb có cải thiện không?"}
-    7 -->|Có| 8a["8a. Giữ lại<br/>Commit giữ lại<br/>Ghi vào results.tsv"]
-    7 -->|Không| 8b["8b. Hoàn tác<br/>git reset HEAD~1<br/>Ghi lại thất bại"]
-    8a --> 9["9. Vòng tiếp theo<br/>Quay lại bước 1"]
-    8b --> 9
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 637 392" role="img" aria-label="autoresearch của Karpathy: Mẫu Vòng lặp Điển hình">
+  <defs><marker id="fg25-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 111 26 L 155 26" marker-end="url(#fg25-a)"/>
+  <path class="svg-line" d="M 387 26 L 431 26" marker-end="url(#fg25-a)"/>
+  <path class="svg-line" d="M 520 52 L 520 72 Q 520 80 512 80 L 74 80 Q 66 80 66 88 L 66 108" marker-end="url(#fg25-a)"/>
+  <path class="svg-line" d="M 132 134 L 176 134" marker-end="url(#fg25-a)"/>
+  <path class="svg-line" d="M 293 134 L 337 134" marker-end="url(#fg25-a)"/>
+  <path class="svg-line" d="M 432 160 L 432 180 Q 432 188 424 188 L 99 188 Q 91 188 91 196 L 91 259" marker-end="url(#fg25-a)"/>
+  <path class="svg-line" d="M 182 290 L 198 290 Q 206 290 206 282 L 206 257 Q 206 249 214 249 L 230 249" marker-end="url(#fg25-a)"/>
+  <path class="svg-line" d="M 182 290 L 198 290 Q 206 290 206 298 L 206 323 Q 206 331 214 331 L 230 331" marker-end="url(#fg25-a)"/>
+  <path class="svg-line" d="M 368 249 L 382 249 Q 390 249 390 257 L 390 282 Q 390 290 398 290 L 412 290" marker-end="url(#fg25-a)"/>
+  <path class="svg-line" d="M 355 331 L 369 331 Q 377 331 377 323 L 377 285 Q 377 277 385 277 L 412 277" marker-end="url(#fg25-a)"/>
+  <rect class="svg-labelmask" x="194" y="260" width="23" height="19"/>
+  <text class="svg-edgelabel" x="206" y="271" text-anchor="middle">Có</text>
+  <rect class="svg-labelmask" x="186" y="292" width="40" height="19"/>
+  <text class="svg-edgelabel" x="206" y="303" text-anchor="middle">Không</text>
+  <rect class="svg-box" x="0" y="0" width="111" height="52" rx="8"/>
+  <text x="56" y="15" text-anchor="middle">1. Đọc hướng</text>
+  <text class="svg-sub" x="56" y="32" text-anchor="middle">Tải program.md</text>
+  <rect class="svg-box" x="155" y="0" width="232" height="52" rx="8"/>
+  <text x="271" y="15" text-anchor="middle">2. Khảo sát trạng thái hiện tại</text>
+  <text class="svg-sub" x="271" y="32" text-anchor="middle">Đọc train.py + kết quả quá khứ</text>
+  <rect class="svg-box" x="431" y="0" width="178" height="52" rx="8"/>
+  <text x="520" y="15" text-anchor="middle">3. Đề xuất giả thuyết</text>
+  <text class="svg-sub" x="520" y="32" text-anchor="middle">Nghĩ về một thay đổi để thử</text>
+  <rect class="svg-box" x="0" y="108" width="132" height="52" rx="8"/>
+  <text x="66" y="123" text-anchor="middle">4. Sửa code</text>
+  <text class="svg-sub" x="66" y="140" text-anchor="middle">Chỉnh sửa train.py</text>
+  <rect class="svg-box" x="176" y="108" width="117" height="52" rx="8"/>
+  <text x="234" y="123" text-anchor="middle">5. Chụp nhanh</text>
+  <text class="svg-sub" x="234" y="140" text-anchor="middle">git commit</text>
+  <rect class="svg-box" x="337" y="108" width="190" height="52" rx="8"/>
+  <text x="432" y="123" text-anchor="middle">6. Chạy huấn luyện</text>
+  <text class="svg-sub" x="432" y="140" text-anchor="middle">5 phút thời gian thực cố định</text>
+  <polygon class="svg-box--accent" points="91,259 182,290 91,321 0,290"/>
+  <text x="91" y="279" text-anchor="middle" style="font-size:11.5px">7. Đánh giá</text>
+  <text class="svg-sub" x="91" y="296" text-anchor="middle">val_bpb có cải thiện không?</text>
+  <rect class="svg-box" x="230" y="216" width="138" height="66" rx="8"/>
+  <text x="299" y="230" text-anchor="middle">8a. Giữ lại</text>
+  <text class="svg-sub" x="299" y="248" text-anchor="middle">Commit giữ lại</text>
+  <text class="svg-sub" x="299" y="262" text-anchor="middle">Ghi vào results.tsv</text>
+  <rect class="svg-box" x="230" y="298" width="125" height="66" rx="8"/>
+  <text x="292" y="312" text-anchor="middle">8b. Hoàn tác</text>
+  <text class="svg-sub" x="292" y="330" text-anchor="middle">git reset HEAD~1</text>
+  <text class="svg-sub" x="292" y="344" text-anchor="middle">Ghi lại thất bại</text>
+  <rect class="svg-box" x="412" y="264" width="142" height="52" rx="8"/>
+  <text x="483" y="279" text-anchor="middle">9. Vòng tiếp theo</text>
+  <text class="svg-sub" x="483" y="296" text-anchor="middle">Quay lại bước 1</text>
+</svg>
+  <figcaption>autoresearch của Karpathy: Mẫu Vòng lặp Điển hình</figcaption>
+</figure>
 
 README ước tính khoảng 12 thí nghiệm mỗi giờ, tức khoảng 100 trong một lần chạy qua đêm 8 giờ. Ngân sách 5 phút chỉ bao gồm huấn luyện, không tính khởi động hay biên dịch; phần còn lại của mỗi vòng dành cho sửa, chạy và đánh giá. Karpathy báo cáo đã tự chủ chạy một phiên bản riêng của autoresearch trong khoảng hai ngày cho vòng nanochat dưới đây.
 
@@ -2380,16 +2918,46 @@ Nút là ranh giới thực sự giữa kỹ thuật đồ thị và kỹ thuậ
 
 Ghép bốn bộ phận lại, một đồ thị phát triển điển hình trông như thế này:
 
-```mermaid
-flowchart TD
-    S["Trạng thái dùng chung<br/>yêu cầu / ghi chú / code / kết quả"] --- R["Nút nghiên cứu<br/>Agent: định vị vấn đề"]
-    R -->|"đưa ra phương án"| I["Nút triển khai<br/>Agent: viết thay đổi + test"]
-    I -->|"đưa ra code"| V["Nút xác minh<br/>Agent: đánh giá độc lập + chạy test"]
-    V -->|"không đạt"| I
-    V -->|"đạt"| M["Nút hợp nhất<br/>code: commit + cập nhật trạng thái"]
-    M -->|"cập nhật trạng thái"| S
-    I -->|"thông tin không đủ"| R
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 703 188" role="img" aria-label="Gỡ đồ thị ra để xem: nút, cạnh, trạng thái, định tuyến">
+  <defs><marker id="fg26-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line svg-line--open" d="M 207 26 L 251 26"/>
+  <path class="svg-line" d="M 396 26 L 498 26" marker-end="url(#fg26-a)"/>
+  <path class="svg-line" d="M 586 52 L 586 72 Q 586 80 578 80 L 118 80 Q 110 80 110 88 L 110 108" marker-end="url(#fg26-a)"/>
+  <path class="svg-line svg-line--back" d="M 110 160 L 110 88 Q 110 80 118 80 L 578 80 Q 586 80 586 72 L 586 52" marker-end="url(#fg26-a)"/>
+  <path class="svg-line" d="M 220 134 L 264 134" marker-end="url(#fg26-a)"/>
+  <path class="svg-line svg-line--back" d="M 372 160 L 372 88 Q 372 80 364 80 L 112 80 Q 104 80 104 72 L 104 52" marker-end="url(#fg26-a)"/>
+  <path class="svg-line svg-line--back" d="M 586 52 L 586 64 Q 586 72 578 72 L 332 72 Q 324 72 324 64 L 324 52" marker-end="url(#fg26-a)"/>
+  <rect class="svg-labelmask" x="396" y="16" width="94" height="19"/>
+  <text class="svg-edgelabel" x="443" y="28" text-anchor="middle">đưa ra phương án</text>
+  <rect class="svg-labelmask" x="314" y="70" width="68" height="19"/>
+  <text class="svg-edgelabel" x="348" y="82" text-anchor="middle">đưa ra code</text>
+  <rect class="svg-labelmask" x="197" y="88" width="59" height="19"/>
+  <text class="svg-edgelabel" x="227" y="98" text-anchor="middle">không đạt</text>
+  <rect class="svg-labelmask" x="229" y="124" width="27" height="19"/>
+  <text class="svg-edgelabel" x="242" y="136" text-anchor="middle">đạt</text>
+  <rect class="svg-labelmask" x="132" y="54" width="111" height="19"/>
+  <text class="svg-edgelabel" x="187" y="64" text-anchor="middle">cập nhật trạng thái</text>
+  <rect class="svg-labelmask" x="402" y="62" width="105" height="19"/>
+  <text class="svg-edgelabel" x="455" y="74" text-anchor="middle">thông tin không đủ</text>
+  <rect class="svg-box" x="0" y="0" width="207" height="52" rx="8"/>
+  <text x="104" y="15" text-anchor="middle">Trạng thái dùng chung</text>
+  <text class="svg-sub" x="104" y="32" text-anchor="middle">yêu cầu / ghi chú / code / kết quả</text>
+  <rect class="svg-box" x="251" y="0" width="145" height="52" rx="8"/>
+  <text x="324" y="15" text-anchor="middle">Nút nghiên cứu</text>
+  <text class="svg-sub" x="324" y="32" text-anchor="middle">Agent: định vị vấn đề</text>
+  <rect class="svg-box" x="498" y="0" width="177" height="52" rx="8"/>
+  <text x="586" y="15" text-anchor="middle">Nút triển khai</text>
+  <text class="svg-sub" x="586" y="32" text-anchor="middle">Agent: viết thay đổi + test</text>
+  <rect class="svg-box" x="0" y="108" width="220" height="52" rx="8"/>
+  <text x="110" y="123" text-anchor="middle">Nút xác minh</text>
+  <text class="svg-sub" x="110" y="140" text-anchor="middle">Agent: đánh giá độc lập + chạy test</text>
+  <rect class="svg-box" x="264" y="108" width="215" height="52" rx="8"/>
+  <text x="372" y="123" text-anchor="middle">Nút hợp nhất</text>
+  <text class="svg-sub" x="372" y="140" text-anchor="middle">code: commit + cập nhật trạng thái</text>
+</svg>
+  <figcaption>Gỡ đồ thị ra để xem: nút, cạnh, trạng thái, định tuyến</figcaption>
+</figure>
 
 Hãy so sánh với sơ đồ loop ở bài giảng trước: bài giảng trước là một vòng tròn — phát hiện, phân phối, xác minh, lưu trữ, rồi quay lại phát hiện. Trong đồ thị của bài giảng này, **vòng tròn vẫn còn, nhưng đã được tách thành các nút và cạnh tường minh**. Nút xác minh có thể trực tiếp đánh trả thất bại về nút triển khai, nút triển khai có thể vì thông tin không đủ mà quay lại nút nghiên cứu — những "cạnh quay lại" này trong một loop đơn lẻ là ẩn, chính agent tự nhớ "tôi nên quay đầu" trong bối cảnh của mình.
 
@@ -2526,14 +3094,29 @@ Hãy chú ý hàng verify: nó là nút dễ làm sai nhất trong đồ thị. 
 
 **Bước 3: Nối các cạnh.** Trước tiên nối trục chính xác định: nghiên cứu → triển khai → xác minh → hợp nhất → kết thúc.
 
-```mermaid
-flowchart TD
-    A([Bắt đầu]) --> B[research]
-    B --> C[implement]
-    C --> D[verify]
-    D --> E[merge]
-    E --> F([Kết thúc])
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 614 158" role="img" aria-label="Xây dựng đồ thị đầu tiên của bạn từ con số không">
+  <defs><marker id="fg27-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 94 18 L 138 18" marker-end="url(#fg27-a)"/>
+  <path class="svg-line" d="M 224 18 L 268 18" marker-end="url(#fg27-a)"/>
+  <path class="svg-line" d="M 361 18 L 405 18" marker-end="url(#fg27-a)"/>
+  <path class="svg-line" d="M 477 18 L 521 18" marker-end="url(#fg27-a)"/>
+  <path class="svg-line" d="M 554 37 L 554 57 Q 554 65 546 65 L 58 65 Q 50 65 50 73 L 50 93" marker-end="url(#fg27-a)"/>
+  <rect class="svg-box" x="0" y="0" width="94" height="37" rx="18"/>
+  <text x="47" y="14" text-anchor="middle">Bắt đầu</text>
+  <rect class="svg-box" x="138" y="0" width="86" height="37" rx="8"/>
+  <text x="181" y="14" text-anchor="middle">research</text>
+  <rect class="svg-box" x="268" y="0" width="93" height="37" rx="8"/>
+  <text x="314" y="14" text-anchor="middle">implement</text>
+  <rect class="svg-box" x="405" y="0" width="72" height="37" rx="8"/>
+  <text x="441" y="14" text-anchor="middle">verify</text>
+  <rect class="svg-box" x="521" y="0" width="65" height="37" rx="8"/>
+  <text x="554" y="14" text-anchor="middle">merge</text>
+  <rect class="svg-box" x="0" y="93" width="101" height="37" rx="18"/>
+  <text x="50" y="108" text-anchor="middle">Kết thúc</text>
+</svg>
+  <figcaption>Xây dựng đồ thị đầu tiên của bạn từ con số không</figcaption>
+</figure>
 
 **Bước 4: Viết quy tắc định tuyến (bước quan trọng nhất).** Nút xác minh không nối thẳng tới "hợp nhất", mà nối tới một **quyết định**, do nó quyết định bước tiếp theo đi đâu. Bước này là mang "test thất bại nên quay về đâu" trở nên tường minh — quy tắc định tuyến trả về tên của nút, đồ thị này từ đâu tới, đi đâu, nhìn một cái là thấy hết:
 
@@ -2542,15 +3125,34 @@ flowchart TD
 | verify | review == pass | merge |
 | verify | review == fail | implement |
 
-```mermaid
-flowchart TD
-    A([Bắt đầu]) --> B[research]
-    B --> C[implement]
-    C --> D{verify}
-    D -- pass --> E[merge]
-    D -- fail --> C
-    E --> F([Kết thúc])
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 633 168" role="img" aria-label="Xây dựng đồ thị đầu tiên của bạn từ con số không">
+  <defs><marker id="fg28-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 94 24 L 138 24" marker-end="url(#fg28-a)"/>
+  <path class="svg-line" d="M 224 24 L 268 24" marker-end="url(#fg28-a)"/>
+  <path class="svg-line" d="M 361 24 L 405 24" marker-end="url(#fg28-a)"/>
+  <path class="svg-line" d="M 496 24 L 540 24" marker-end="url(#fg28-a)"/>
+  <path class="svg-line svg-line--back" d="M 450 47 L 450 59 Q 450 67 442 67 L 322 67 Q 314 67 314 59 L 314 42" marker-end="url(#fg28-a)"/>
+  <path class="svg-line" d="M 572 42 L 572 67 Q 572 75 564 75 L 58 75 Q 50 75 50 83 L 50 103" marker-end="url(#fg28-a)"/>
+  <rect class="svg-labelmask" x="502" y="14" width="33" height="19"/>
+  <text class="svg-edgelabel" x="518" y="25" text-anchor="middle">pass</text>
+  <rect class="svg-labelmask" x="366" y="58" width="33" height="19"/>
+  <text class="svg-edgelabel" x="382" y="68" text-anchor="middle">fail</text>
+  <rect class="svg-box" x="0" y="5" width="94" height="37" rx="18"/>
+  <text x="47" y="20" text-anchor="middle">Bắt đầu</text>
+  <rect class="svg-box" x="138" y="5" width="86" height="37" rx="8"/>
+  <text x="181" y="20" text-anchor="middle">research</text>
+  <rect class="svg-box" x="268" y="5" width="93" height="37" rx="8"/>
+  <text x="314" y="20" text-anchor="middle">implement</text>
+  <polygon class="svg-box--accent" points="450,0 496,24 450,47 405,24"/>
+  <text x="450" y="20" text-anchor="middle" style="font-size:11.5px">verify</text>
+  <rect class="svg-box" x="540" y="5" width="65" height="37" rx="8"/>
+  <text x="572" y="20" text-anchor="middle">merge</text>
+  <rect class="svg-box" x="0" y="103" width="101" height="37" rx="18"/>
+  <text x="50" y="118" text-anchor="middle">Kết thúc</text>
+</svg>
+  <figcaption>Xây dựng đồ thị đầu tiên của bạn từ con số không</figcaption>
+</figure>
 
 **Bước 5: Gắn checkpoint (điểm kiểm tra).** Đây là một trong những khác biệt lớn nhất giữa đồ thị và script chạy một lần: **trạng thái của mỗi bước đều được ghi xuống đĩa**, tiến trình bị treo có thể từ điểm dừng chạy tiếp, không phải làm lại từ đầu. Sau khi gắn, đồ thị của bạn lập tức có khả năng "ngắt/phục hồi" — còn có thể chèn một nút "tạm dừng chờ người phê duyệt" trước merge, đây chính là "phê duyệt thủ công" của bài giảng trước trông như thế nào trên đồ thị:
 
@@ -2696,36 +3298,36 @@ dsh xây trên nguyên tắc "everything is a plugin": tools, prompts, cả subs
 
 Mini-dsh dựng harness theo 4 phase, mỗi phase đúng một cơ chế, mỗi phase đứng trên phase trước:
 
-```
-Mini-dsh — 4 phase lõi, mỗi phase một cơ chế, dựng theo thứ tự
-
-PHASE 1 · SEAM                     (bài này, section 00-setup)
-┌────────────────────────────────────────────────────────────────┐
-│  Message(role, content) — frozen, provider-agnostic            │
-│  model(messages) → ("chunk", ...)... → ("message", Message)    │
-└────────────────────────────────────────────────────────────────┘
-                │ seam chờ người dùng đầu tiên
-                ▼
-PHASE 2 · KERNEL                   (bài kế, section 01-kernel)
-┌────────────────────────────────────────────────────────────────┐
-│  ctx.plugin(p) → Fiber gom undo của mọi registration           │
-│  fiber.dispose() → undo chạy ngược — mount/unmount đối xứng    │
-└────────────────────────────────────────────────────────────────┘
-                │ log mount lên kernel như một service
-                ▼
-PHASE 3 · SESSION LOG              (bài session log và compaction)
-┌────────────────────────────────────────────────────────────────┐
-│  chunk / message / tool result → event types → file            │
-│  compaction đọc log, nén view chứ không sửa record             │
-└────────────────────────────────────────────────────────────────┘
-                │ loop là consumer đầu tiên dùng cả ba phase trên
-                ▼
-PHASE 4 · AGENT LOOP               (bài agent loop state machine)
-┌────────────────────────────────────────────────────────────────┐
-│  model → tool call → execute → append → lặp                    │
-│  forward chunks ngay từ byte đầu tiên, không buffer            │
-└────────────────────────────────────────────────────────────────┘
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-139 -14 571 404" role="img" aria-label="Mini-dsh dựng 4 phase theo thứ tự: seam → kernel → session log → agent loop, mỗi phase một cơ chế">
+  <defs><marker id="fg9-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 196 52 L 196 72 Q 196 80 188 80 L 177 80 Q 169 80 169 88 L 169 108" marker-end="url(#fg9-a)"/>
+  <path class="svg-line" d="M 169 160 L 169 180 Q 169 188 177 188 L 201 188 Q 209 188 209 196 L 209 216" marker-end="url(#fg9-a)"/>
+  <path class="svg-line" d="M 209 268 L 209 288 Q 209 296 201 296 L 198 296 Q 190 296 190 304 L 190 324" marker-end="url(#fg9-a)"/>
+  <rect class="svg-labelmask" x="-119" y="50" width="111" height="32"/>
+  <text class="svg-edgelabel" x="-64" y="61" text-anchor="middle">seam chờ người dùng</text>
+  <text class="svg-edgelabel" x="-64" y="74" text-anchor="middle">đầu tiên</text>
+  <rect class="svg-labelmask" x="131" y="172" width="117" height="32"/>
+  <text class="svg-edgelabel" x="189" y="183" text-anchor="middle">log mount lên kernel</text>
+  <text class="svg-edgelabel" x="189" y="196" text-anchor="middle">như một service</text>
+  <rect class="svg-labelmask" x="-125" y="266" width="117" height="32"/>
+  <text class="svg-edgelabel" x="-66" y="277" text-anchor="middle">loop là consumer đầu</text>
+  <text class="svg-edgelabel" x="-66" y="290" text-anchor="middle">tiên của cả ba phase</text>
+  <rect class="svg-box" x="0" y="0" width="391" height="52" rx="8"/>
+  <text x="196" y="15" text-anchor="middle">PHASE 1 · SEAM</text>
+  <text class="svg-sub" x="196" y="32" text-anchor="middle">Message(role, content) frozen · model(messages) → chunk… → message</text>
+  <rect class="svg-box" x="0" y="108" width="338" height="52" rx="8"/>
+  <text x="169" y="123" text-anchor="middle">PHASE 2 · KERNEL</text>
+  <text class="svg-sub" x="169" y="140" text-anchor="middle">ctx.plugin(p) → Fiber · fiber.dispose() → undo chạy ngược</text>
+  <rect class="svg-box" x="0" y="216" width="418" height="52" rx="8"/>
+  <text x="209" y="231" text-anchor="middle">PHASE 3 · SESSION LOG</text>
+  <text class="svg-sub" x="209" y="248" text-anchor="middle">chunk / message / tool result → event types → file · compaction nén view</text>
+  <rect class="svg-box" x="0" y="324" width="380" height="52" rx="8"/>
+  <text x="190" y="339" text-anchor="middle">PHASE 4 · AGENT LOOP</text>
+  <text class="svg-sub" x="190" y="356" text-anchor="middle">model → tool call → execute → append · forward chunks từ byte đầu</text>
+</svg>
+  <figcaption>Mini-dsh dựng 4 phase theo thứ tự: seam → kernel → session log → agent loop, mỗi phase một cơ chế</figcaption>
+</figure>
 
 Nguyên tắc dựng của cả lộ trình: mỗi section copy nguyên `src/` của section trước rồi thêm đúng một cơ chế. Diff giữa hai section liên tiếp chỉ là một cơ chế, không hơn — sau 8 bài bạn đọc lịch sử thiết kế harness như đọc một chuỗi commit.
 
@@ -3272,25 +3874,32 @@ Cấu trúc hai tầng:
 
 Vòng lặp nhìn như thế này:
 
-```
-send(text)
-  │
-  ├─ append("user/message")            ← model thấy
-  ├─ append("turn/start")              ← log-only
-  │
-  ▼
-┌───────────── một step ─────────────────────┐
-│ append("step/start")                       │
-│ messages = derive_messages()  ◄── đọc log  │
-│ append("request/header", {messages: n})    │
-│ model(messages): chunk … chunk … message   │
-│ append("assistant/chunk" / "message")      │
-│ append("step/end", {reason})               │
-└──────────────────┬─────────────────────────┘
-                   │
-     reason == None ──► còn việc (tool đã chạy) ──► step tiếp theo
-     reason != None ──► append("turn/end") ──► status về "idle"
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 529 296" role="img" aria-label="Một step của loop: append event → đọc log → gọi model → append kết quả; reason None thì lặp, khác None thì đóng turn">
+  <defs><marker id="fg10-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 168 52 L 168 72 Q 168 80 176 80 L 242 80 Q 250 80 250 88 L 250 108" marker-end="url(#fg10-a)"/>
+  <path class="svg-line" d="M 250 160 L 250 180 Q 250 188 242 188 L 78 188 Q 70 188 70 196 L 70 218" marker-end="url(#fg10-a)"/>
+  <path class="svg-line svg-line--back" d="M 70 265 L 70 196 Q 70 188 78 188 L 242 188 Q 250 188 250 180 L 250 160" marker-end="url(#fg10-a)"/>
+  <path class="svg-line" d="M 139 242 L 189 242" marker-end="url(#fg10-a)"/>
+  <rect class="svg-labelmask" x="101" y="172" width="119" height="32"/>
+  <text class="svg-edgelabel" x="160" y="183" text-anchor="middle">None — còn việc, step</text>
+  <text class="svg-edgelabel" x="160" y="196" text-anchor="middle">tiếp theo</text>
+  <rect class="svg-labelmask" x="143" y="232" width="42" height="19"/>
+  <text class="svg-edgelabel" x="164" y="243" text-anchor="middle">≠ None</text>
+  <rect class="svg-box" x="0" y="0" width="336" height="52" rx="8"/>
+  <text x="168" y="15" text-anchor="middle">send(text)</text>
+  <text class="svg-sub" x="168" y="32" text-anchor="middle">append user/message (model thấy) + turn/start (log-only)</text>
+  <rect class="svg-box" x="0" y="108" width="501" height="52" rx="8"/>
+  <text x="250" y="123" text-anchor="middle">Một step</text>
+  <text class="svg-sub" x="250" y="140" text-anchor="middle">step/start → derive_messages → request/header → model(messages) → assistant → step/end</text>
+  <polygon class="svg-box--accent" points="70,218 139,242 70,265 0,242"/>
+  <text x="70" y="238" text-anchor="middle" style="font-size:11.5px">reason == None?</text>
+  <rect class="svg-box" x="189" y="216" width="131" height="52" rx="8"/>
+  <text x="254" y="231" text-anchor="middle">append turn/end</text>
+  <text class="svg-sub" x="254" y="248" text-anchor="middle">status về idle</text>
+</svg>
+  <figcaption>Một step của loop: append event → đọc log → gọi model → append kết quả; reason None thì lặp, khác None thì đóng turn</figcaption>
+</figure>
 
 Chú ý một điều: ngày hôm nay loop chỉ chạy đúng một step mỗi turn — không có tool thì mọi step đều `completed`. Shape `while` + end reason chính là socket mà bài tools sẽ cắm vào: thêm arm `None` cho step có tool call, turn tự động thành nhiều step, và `send()` không đổi một chữ.
 
@@ -3448,20 +4057,41 @@ Nhờ vậy `request/header` giờ ghi danh sách tool mỗi request được of
 
 Pipeline là một cái phễu. Mỗi giai đoạn có quyền quay call lại, và mọi lối thoát đều cùng một cửa:
 
-```
-call {"id", "name", "args"}
-  │ resolve    tên lạ ──────────────────────────────────────┐
-  │ pre        vote allow / ask / deny, chỉ siết không nới ─┤
-  │ ask        không asker, không duyệt ─────────────────────┤
-  │ guard      lý do chặn (deny-only) ───────────────────────┤
-  │ execute    sai tham số, body raise ──────────────────────┤
-  ▼                                                           ▼
-{"is_error": false, "content"}           {"is_error": true, "content"}
-        └────────────────────┬───────────────────────────────┘
-                           post (review, có thể thay result)
-                             ▼
-                  một shape duy nhất, append làm tool/result
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 567 256" role="img" aria-label="Pipeline tool call: năm cổng tuần tự, qua hết hoặc bị chặn đều về một shape rồi post review">
+  <defs><marker id="fg11-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 113 26 L 157 26" marker-end="url(#fg11-a)"/>
+  <path class="svg-line" d="M 270 52 L 270 72 Q 270 80 262 80 L 92 80 Q 84 80 84 88 L 84 176" marker-end="url(#fg11-a)"/>
+  <path class="svg-line" d="M 270 52 L 270 72 Q 270 80 262 80 L 88 80 Q 80 80 80 88 L 80 108" marker-end="url(#fg11-a)"/>
+  <path class="svg-line" d="M 167 202 L 181 202 Q 189 202 189 194 L 189 176 Q 189 168 197 168 L 211 168" marker-end="url(#fg11-a)"/>
+  <path class="svg-line" d="M 161 134 L 175 134 Q 183 134 183 142 L 183 147 Q 183 155 191 155 L 211 155" marker-end="url(#fg11-a)"/>
+  <path class="svg-line" d="M 341 168 L 385 168" marker-end="url(#fg11-a)"/>
+  <rect class="svg-labelmask" x="140" y="70" width="74" height="19"/>
+  <text class="svg-edgelabel" x="176" y="82" text-anchor="middle">qua hết cổng</text>
+  <rect class="svg-labelmask" x="169" y="81" width="113" height="32"/>
+  <text class="svg-edgelabel" x="226" y="92" text-anchor="middle">tên lạ · không duyệt</text>
+  <text class="svg-edgelabel" x="226" y="105" text-anchor="middle">· deny · raise</text>
+  <rect class="svg-box" x="0" y="0" width="113" height="52" rx="8"/>
+  <text x="56" y="15" text-anchor="middle">call</text>
+  <text class="svg-sub" x="56" y="32" text-anchor="middle">id · name · args</text>
+  <rect class="svg-box" x="157" y="0" width="225" height="52" rx="8"/>
+  <text x="270" y="15" text-anchor="middle">Cổng kiểm tra tuần tự</text>
+  <text class="svg-sub" x="270" y="32" text-anchor="middle">resolve · pre · ask · guard · execute</text>
+  <rect class="svg-box" x="0" y="176" width="167" height="52" rx="8"/>
+  <text x="84" y="191" text-anchor="middle">Kết quả hợp lệ</text>
+  <text class="svg-sub" x="84" y="208" text-anchor="middle">is_error: false + content</text>
+  <rect class="svg-box" x="0" y="108" width="161" height="52" rx="8"/>
+  <text x="80" y="123" text-anchor="middle">Bị chặn hoặc lỗi</text>
+  <text class="svg-sub" x="80" y="140" text-anchor="middle">is_error: true + content</text>
+  <rect class="svg-box" x="211" y="142" width="130" height="52" rx="8"/>
+  <text x="276" y="157" text-anchor="middle">post — review</text>
+  <text class="svg-sub" x="276" y="174" text-anchor="middle">có thể thay result</text>
+  <rect class="svg-box" x="385" y="142" width="154" height="52" rx="8"/>
+  <text x="462" y="157" text-anchor="middle">Một shape duy nhất</text>
+  <text class="svg-sub" x="462" y="174" text-anchor="middle">append làm tool/result</text>
+</svg>
+  <figcaption>Pipeline tool call: năm cổng tuần tự, qua hết hoặc bị chặn đều về một shape rồi post review</figcaption>
+</figure>
 
 | Giai đoạn | Nhận gì | Làm gì | Câu trả lời khi từ chối |
 | --- | --- | --- | --- |
@@ -4408,18 +5038,49 @@ if snapshot and snapshot != latest_snapshot(self.session):
 
 Toàn bộ luồng, từ đăng ký đến request:
 
-```text
-registered, ordered              assemble(...), mỗi step
-
-sections  -100 harness:identity ─┐
-             0 persona           ├─► system text ────► request, byte-identical
-variables  {{user}} = "Ada"     ─┘                     mỗi step
-tool providers  bridge ──────────► tool list ─────────► request
-contexts     0 time: 10:01      ─┐
-            10 cwd: /home/ada    ├─► snapshot ─► khác snapshot cuối?
-                                 ┘               ├─ có: user/message row
-                                                 └─ không: không append gì
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 664 430" role="img" aria-label="Assemble mỗi step: sections + variables → system text, providers → tool list, contexts → snapshot (đổi mới append)">
+  <defs><marker id="fg4-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 216 26 L 230 26 Q 238 26 238 34 L 238 60 Q 238 68 246 68 L 260 68" marker-end="url(#fg4-a)"/>
+  <path class="svg-line" d="M 93 94 L 107 94 Q 115 94 115 86 L 115 63 Q 115 55 123 55 L 260 55" marker-end="url(#fg4-a)"/>
+  <path class="svg-line" d="M 125 162 L 139 162 Q 147 162 147 154 L 147 136 Q 147 128 155 128 L 260 128" marker-end="url(#fg4-a)"/>
+  <path class="svg-line" d="M 182 230 L 196 230 Q 204 230 204 222 L 204 196 Q 204 188 212 188 L 260 188" marker-end="url(#fg4-a)"/>
+  <path class="svg-line" d="M 420 188 L 434 188 Q 442 188 442 180 L 442 136 Q 442 128 450 128 L 471 128" marker-end="url(#fg4-a)"/>
+  <path class="svg-line" d="M 554 151 L 554 276 Q 554 284 546 284 L 100 284 Q 92 284 92 292 L 92 365" marker-end="url(#fg4-a)"/>
+  <path class="svg-line" d="M 554 151 L 554 276 Q 554 284 546 284 L 73 284 Q 65 284 65 292 L 65 312" marker-end="url(#fg4-a)"/>
+  <rect class="svg-labelmask" x="312" y="274" width="21" height="19"/>
+  <text class="svg-edgelabel" x="323" y="286" text-anchor="middle">có</text>
+  <rect class="svg-labelmask" x="290" y="292" width="38" height="19"/>
+  <text class="svg-edgelabel" x="309" y="302" text-anchor="middle">không</text>
+  <rect class="svg-box" x="0" y="0" width="216" height="52" rx="8"/>
+  <text x="108" y="15" text-anchor="middle">sections</text>
+  <text class="svg-sub" x="108" y="32" text-anchor="middle">-100 harness:identity · 0 persona</text>
+  <rect class="svg-box" x="0" y="68" width="93" height="52" rx="8"/>
+  <text x="46" y="83" text-anchor="middle">variables</text>
+  <text class="svg-sub" x="46" y="100" text-anchor="middle">user = "Ada"</text>
+  <rect class="svg-box" x="260" y="42" width="167" height="52" rx="8"/>
+  <text x="344" y="57" text-anchor="middle">system text → request</text>
+  <text class="svg-sub" x="344" y="74" text-anchor="middle">byte-identical mỗi step</text>
+  <rect class="svg-box" x="0" y="136" width="125" height="52" rx="8"/>
+  <text x="62" y="151" text-anchor="middle">tool providers</text>
+  <text class="svg-sub" x="62" y="168" text-anchor="middle">bridge</text>
+  <rect class="svg-box" x="260" y="110" width="153" height="37" rx="8"/>
+  <text x="336" y="124" text-anchor="middle">tool list → request</text>
+  <rect class="svg-box" x="0" y="204" width="182" height="52" rx="8"/>
+  <text x="91" y="219" text-anchor="middle">contexts</text>
+  <text class="svg-sub" x="91" y="236" text-anchor="middle">time: 10:01 · cwd: /home/ada</text>
+  <rect class="svg-box" x="260" y="162" width="160" height="52" rx="8"/>
+  <text x="340" y="177" text-anchor="middle">snapshot</text>
+  <text class="svg-sub" x="340" y="194" text-anchor="middle">đối chiếu snapshot cuối</text>
+  <polygon class="svg-box--accent" points="554,104 636,128 554,151 471,128"/>
+  <text x="554" y="124" text-anchor="middle" style="font-size:11.5px">khác snapshot cuối?</text>
+  <rect class="svg-box" x="0" y="365" width="184" height="37" rx="8"/>
+  <text x="92" y="380" text-anchor="middle">append user/message row</text>
+  <rect class="svg-box" x="0" y="312" width="130" height="37" rx="8"/>
+  <text x="65" y="326" text-anchor="middle">không append gì</text>
+</svg>
+  <figcaption>Assemble mỗi step: sections + variables → system text, providers → tool list, contexts → snapshot (đổi mới append)</figcaption>
+</figure>
 
 Một run thật như log ghi lại: tool `tick` đẩy đồng hồ giữa turn; system text 61 ký tự trong cả hai request, từng byte giống nhau, còn snapshot re-emit đúng một lần:
 
@@ -4943,27 +5604,51 @@ Một nửa khác là loader. Row là data nên không thể tự nói "load mì
 
 ### Kiến trúc hoàn chỉnh: cả Mini-dsh trong một hình
 
-```text
-MINI_BASE (16 row data) + profile patch + user patch
-        │ apply_layers() → 1 entry list phẳng → mount_entries() (availability-driven)
-        ▼
-┌────────────────────────────── kernel ctx ───────────────────────────────┐
-│ sessions  tools  system_prompt  skills  fs  sandbox  shell  llm         │
-│ agents  subagents  jobs  owner(a1)                                      │
-└───────────────────────────────┬─────────────────────────────────────────┘
-                                ▼
- 1  inbox claim tại boundary ─► 2 _step() assemble: system + tools + snapshot
-                                ▼
- 3  scheduler dispatch call (abort signal riêng cho từng call)
-                                ▼
- 4  pipeline: permission + tool scope
-                                ▼
- 5  tools: read/write/shell (qua seam) · skill (get body) · shell_job · subagent
-                                ▼
- 6  JobRegistry: publish id → owner fence → settle first-wins
-                                ▼
- 7  notice: followup() (idle) / inject() (busy) ─► quay về inbox, mở turn mới
-```
+<figure class="fig">
+<svg class="fig-svg" viewBox="-14 -14 578 512" role="img" aria-label="Mount MINI_BASE vào kernel ctx rồi chạy 7 bước vòng loop; notice quay về inbox mở turn mới">
+  <defs><marker id="fg5-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="svg-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+  <path class="svg-line" d="M 193 26 L 237 26" marker-end="url(#fg5-a)"/>
+  <path class="svg-line" d="M 360 52 L 360 72 Q 360 80 352 80 L 283 80 Q 275 80 275 88 L 275 108" marker-end="url(#fg5-a)"/>
+  <path class="svg-line" d="M 275 160 L 275 180 Q 275 188 267 188 L 139 188 Q 131 188 131 196 L 131 216" marker-end="url(#fg5-a)"/>
+  <path class="svg-line" d="M 262 242 L 306 242" marker-end="url(#fg5-a)"/>
+  <path class="svg-line" d="M 410 268 L 410 288 Q 410 296 402 296 L 87 296 Q 79 296 79 304 L 79 324" marker-end="url(#fg5-a)"/>
+  <path class="svg-line" d="M 158 350 L 202 350" marker-end="url(#fg5-a)"/>
+  <path class="svg-line" d="M 345 376 L 345 396 Q 345 404 337 404 L 144 404 Q 136 404 136 412 L 136 432" marker-end="url(#fg5-a)"/>
+  <path class="svg-line" d="M 271 458 L 315 458" marker-end="url(#fg5-a)"/>
+  <path class="svg-line svg-line--back" d="M 422 484 L 422 304 Q 422 296 414 296 L 139 296 Q 131 296 131 288 L 131 268" marker-end="url(#fg5-a)"/>
+  <rect class="svg-labelmask" x="226" y="280" width="102" height="32"/>
+  <text class="svg-edgelabel" x="277" y="291" text-anchor="middle">quay về inbox — mở</text>
+  <text class="svg-edgelabel" x="277" y="304" text-anchor="middle">turn mới</text>
+  <rect class="svg-box" x="0" y="0" width="193" height="52" rx="8"/>
+  <text x="96" y="15" text-anchor="middle">MINI_BASE (16 row data)</text>
+  <text class="svg-sub" x="96" y="32" text-anchor="middle">+ profile patch + user patch</text>
+  <rect class="svg-box" x="237" y="0" width="246" height="52" rx="8"/>
+  <text x="360" y="15" text-anchor="middle">apply_layers() → entry list phẳng</text>
+  <text class="svg-sub" x="360" y="32" text-anchor="middle">→ mount_entries() (availability-driven)</text>
+  <rect class="svg-box" x="0" y="108" width="550" height="52" rx="8"/>
+  <text x="275" y="123" text-anchor="middle">kernel ctx</text>
+  <text class="svg-sub" x="275" y="140" text-anchor="middle">sessions · tools · system_prompt · skills · fs · sandbox · shell · llm · agents · subagents · jobs</text>
+  <rect class="svg-box" x="0" y="216" width="262" height="52" rx="8"/>
+  <text x="131" y="231" text-anchor="middle">1–2 · inbox claim tại boundary</text>
+  <text class="svg-sub" x="131" y="248" text-anchor="middle">_step() assemble: system + tools + snapshot</text>
+  <rect class="svg-box" x="306" y="216" width="208" height="52" rx="8"/>
+  <text x="410" y="231" text-anchor="middle">3 · scheduler dispatch call</text>
+  <text class="svg-sub" x="410" y="248" text-anchor="middle">abort signal riêng từng call</text>
+  <rect class="svg-box" x="0" y="324" width="158" height="52" rx="8"/>
+  <text x="79" y="339" text-anchor="middle">4 · pipeline</text>
+  <text class="svg-sub" x="79" y="356" text-anchor="middle">permission + tool scope</text>
+  <rect class="svg-box" x="202" y="324" width="286" height="52" rx="8"/>
+  <text x="345" y="339" text-anchor="middle">5 · tools</text>
+  <text class="svg-sub" x="345" y="356" text-anchor="middle">read/write/shell · skill · shell_job · subagent</text>
+  <rect class="svg-box" x="0" y="432" width="271" height="52" rx="8"/>
+  <text x="136" y="447" text-anchor="middle">6 · JobRegistry</text>
+  <text class="svg-sub" x="136" y="464" text-anchor="middle">publish id → owner fence → settle first-wins</text>
+  <rect class="svg-box" x="315" y="432" width="215" height="52" rx="8"/>
+  <text x="422" y="447" text-anchor="middle">7 · notice</text>
+  <text class="svg-sub" x="422" y="464" text-anchor="middle">followup() (idle) · inject() (busy)</text>
+</svg>
+  <figcaption>Mount MINI_BASE vào kernel ctx rồi chạy 7 bước vòng loop; notice quay về inbox mở turn mới</figcaption>
+</figure>
 
 Đọc hình từ trên xuống: sản phẩm là một diff over nothing — 16 row dựng lên từ một list rỗng, mount theo service availability, và một turn đi qua đúng chuỗi cửa đã học từ section 04: claim tại boundary, assemble, dispatch có abort signal, pipeline permission, tools, rồi công việc nền quay về inbox. Disable một row — skills chẳng hạn — và cùng harness trả lời cùng script bằng `unknown tool 'skill'`: một subsystem bị gỡ bằng data, không sửa một dòng code nào.
 
